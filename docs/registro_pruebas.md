@@ -103,3 +103,7 @@ Falta una captura de la página de inicio tal y como ha quedado (la que hay es d
 - **develop**: el trabajo del día a día, con el README técnico (cómo arrancarlo y cómo pasar las pruebas).
 
 El commit del README en main lo hice yo desde la terminal de VS Code: `git checkout main`, copiar el README, `git add`, `git commit`, `git push origin main` (commit 94fcd16) y `git checkout develop` para volver. Captura: git_readme_main.png (16/12/2026).
+
+## README de develop (16/12/2026)
+
+He actualizado el README técnico de develop con todo lo hecho hasta ahora: para qué es cada rama, las carpetas (también la app `paginas` y lo que hay en `docs`), los usuarios de prueba, las páginas de la web, cómo pasar las pruebas (32) y el avance del diseño (pasos 1 a 4 hechos) y de los incrementos.
