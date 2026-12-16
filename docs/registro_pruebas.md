@@ -1,0 +1,25 @@
+# Registro de pruebas
+
+Para cada incremento apunto qué he probado, qué esperaba, qué ha salido y, si hay error, cómo lo he solucionado.
+Las capturas están en `docs/capturas/`.
+
+## Incremento 1: base del proyecto y usuarios con roles (16/12/2026)
+
+| N.º | Qué pruebo | Resultado esperado | Resultado | Captura |
+|---|---|---|---|---|
+| 1.1 | Pruebas automáticas de la app usuarios (`python web/manage.py test usuarios`) | Las 6 pruebas pasan | OK, 6 pruebas en 3,5 s | inc1_tests_y_servidor.png |
+| 1.2 | Arrancar el servidor (`python web/manage.py runserver`) | Arranca sin errores en http://127.0.0.1:8000 | OK, "System check identified no issues" | inc1_tests_y_servidor.png |
+| 1.3 | Cargar los usuarios de prueba del CSV con pandas | Se crean 3 clientes y 2 talleres; si ya existen no se repiten | OK | |
+| 1.4 | Entrar con un cliente (lucia) | Va a "Mis reparaciones" | | |
+| 1.5 | Entrar con un taller (tallerpixel) | Va al panel del taller con sus datos | | |
+| 1.6 | Con un cliente, abrir /taller/ a mano | No le deja entrar | | |
+
+Las 6 pruebas automáticas comprueban:
+- Sin iniciar sesión, te manda a la página de entrar.
+- El cliente va a su panel y no puede entrar en el del taller.
+- El taller va a su panel y no puede entrar en el del cliente.
+- Al registrar un taller se le pone el grupo "taller" y se guardan sus datos.
+
+### Errores encontrados
+
+- Al cargar el CSV, pandas leía el teléfono como número y lo guardaba como "600111222.0". Lo solucioné leyendo el CSV con `dtype=str`.

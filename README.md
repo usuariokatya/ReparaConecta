@@ -11,6 +11,7 @@ el cliente pide la reparación, recibe el presupuesto, pide cita y ve el estado.
 - `escritorio/` → app de escritorio del taller con Tkinter (más adelante)
 - `datos_prueba/` → CSV con datos de prueba y script para cargarlos con pandas
 - `docker-compose.yml` → base de datos MariaDB con volumen
+- `docs/` → registro de pruebas y capturas para la memoria
 
 ## Cómo arrancarlo
 
