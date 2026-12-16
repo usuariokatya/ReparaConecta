@@ -122,3 +122,16 @@ También he subido `docs/diseno/identidad_visual.png` (logo, paleta de colores y
 ## Nombre completo (16/12/2026)
 
 He puesto mi nombre completo, Katya Thais Vargas Piñera, en el pie de la web (`base.html`). En los README de main y develop lo cambié yo desde GitHub.
+
+## Resumen del 16/12/2026
+
+Hoy he terminado el incremento 1 (usuarios con roles) y los pasos 1 a 4 del diseño de la web, con 32 pruebas automáticas que pasan todas. También he organizado el repositorio (main de presentación y develop de trabajo), he hecho el Excel de control y el diagrama entidad-relación.
+
+Queda pendiente para los próximos días:
+
+- Paso 5 del diseño: panel del taller con menú lateral y contadores.
+- Pasar el diagrama entidad-relación a modelos de Django.
+- Captura de la página de inicio tal y como ha quedado.
+- Figma fase 2 (en pausa hasta principios de enero).
+- Instalar Docker Desktop y pasar a MariaDB.
+- Informe del desarrollo en DOCX y PDF.
