@@ -11,7 +11,7 @@ Las capturas están en `docs/capturas/`.
 | 1.2 | Arrancar el servidor (`python web/manage.py runserver`) | Arranca sin errores en http://127.0.0.1:8000 | OK, "System check identified no issues" | inc1_tests_y_servidor.png |
 | 1.3 | Cargar los usuarios de prueba del CSV con pandas | Se crean 3 clientes y 2 talleres; si ya existen no se repiten | OK | |
 | 1.4 | Entrar con los 3 clientes de prueba (lucia, marcos y ana) | Cada uno va a "Mis reparaciones" y sale su nombre en la cabecera ("Hola, Lucía", "Hola, Marcos", "Hola, Ana") | OK | inc1_login_lucia.png, inc1_panel_lucia.png, inc1_login_marcos.png, inc1_panel_marcos.png, inc1_login_ana.png, inc1_panel_ana.png |
-| 1.5 | Entrar con un taller (tallerpixel) | Va al panel del taller con sus datos | | |
+| 1.5 | Entrar con los 2 talleres de prueba (tallerpixel y tallerbyte) | Cada uno va a su panel con su nombre, dirección y teléfono (Reparaciones Pixel y Byte Informática) | OK | inc1_login_tallerpixel.png, inc1_panel_tallerpixel.png, inc1_login_tallerbyte.png, inc1_panel_tallerbyte.png |
 | 1.6 | Con un cliente, abrir /taller/ a mano | No le deja entrar | | |
 | 1.7 | Subir las ramas main y develop al repositorio de GitHub (`git push -u origin main` y `git push -u origin develop`) | Las dos ramas aparecen en https://github.com/usuariokatya/ReparaConecta | OK | inc1_push_main.png, inc1_push_develop.png |
 
