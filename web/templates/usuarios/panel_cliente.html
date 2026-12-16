@@ -1,0 +1,10 @@
+{% extends 'base.html' %}
+
+{% block contenido %}
+<div class="caja">
+    <h2>Mis reparaciones</h2>
+    <p>Hola {{ user.first_name|default:user.username }}, aquí verás tus solicitudes de reparación.</p>
+    <!-- TODO incremento 2: listado de solicitudes y botón para pedir una nueva -->
+    <p><em>Todavía no tienes ninguna solicitud.</em></p>
+</div>
+{% endblock %}

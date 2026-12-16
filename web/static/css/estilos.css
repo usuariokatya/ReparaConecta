@@ -1,0 +1,63 @@
+/* Colores de la identidad visual del plan de empresa */
+:root {
+    --verde: #1f7a74;
+    --naranja: #f08a24;
+    --crema: #fbf6ec;
+}
+
+body {
+    margin: 0;
+    font-family: Arial, Helvetica, sans-serif;
+    background: var(--crema);
+    color: #333;
+}
+
+header {
+    background: var(--verde);
+    color: white;
+    padding: 12px 24px;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+}
+
+header a { color: white; margin-left: 12px; }
+
+.logo { font-size: 22px; font-weight: bold; text-decoration: none; }
+
+main {
+    max-width: 700px;
+    margin: 30px auto;
+    padding: 0 16px;
+}
+
+.caja {
+    background: white;
+    border-radius: 8px;
+    padding: 20px 24px;
+    box-shadow: 0 1px 4px rgba(0, 0, 0, 0.1);
+}
+
+.boton, button {
+    background: var(--naranja);
+    color: white;
+    border: none;
+    border-radius: 6px;
+    padding: 10px 18px;
+    font-size: 15px;
+    cursor: pointer;
+    text-decoration: none;
+    display: inline-block;
+}
+
+form p { margin: 10px 0; }
+form input { padding: 6px; width: 100%; box-sizing: border-box; }
+.helptext, form ul { font-size: 12px; color: #777; }
+.errorlist { color: #c0392b; }
+
+.mensaje {
+    background: #e2f3f1;
+    border-left: 4px solid var(--verde);
+    padding: 10px;
+    margin-bottom: 16px;
+}

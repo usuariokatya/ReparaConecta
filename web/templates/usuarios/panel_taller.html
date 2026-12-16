@@ -1,0 +1,13 @@
+{% extends 'base.html' %}
+
+{% block contenido %}
+<div class="caja">
+    <h2>Panel de {{ taller.nombre }}</h2>
+    <p>{{ taller.direccion }} · {{ taller.telefono }}</p>
+    {% if not taller.cuota_al_dia %}
+        <p class="errorlist">La cuota de este mes está pendiente.</p>
+    {% endif %}
+    <!-- TODO incremento 2: solicitudes recibidas -->
+    <p><em>No hay solicitudes nuevas.</em></p>
+</div>
+{% endblock %}

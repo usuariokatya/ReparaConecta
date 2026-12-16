@@ -1,0 +1,6 @@
+usuario,nombre,email,password,rol,nombre_taller,direccion,telefono
+lucia,Lucía,lucia@ejemplo.com,Prueba2027!,cliente,,,
+marcos,Marcos,marcos@ejemplo.com,Prueba2027!,cliente,,,
+ana,Ana,ana@ejemplo.com,Prueba2027!,cliente,,,
+tallerpixel,Pixel,pixel@ejemplo.com,Prueba2027!,taller,Reparaciones Pixel,Calle Mayor 12,600111222
+tallerbyte,Byte,byte@ejemplo.com,Prueba2027!,taller,Byte Informática,Avenida de la Paz 5,600333444

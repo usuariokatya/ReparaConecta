@@ -1,0 +1,25 @@
+{% extends 'base.html' %}
+
+{% block titulo %}Registro - ReparaConecta{% endblock %}
+
+{% block contenido %}
+<div class="caja">
+    {% if tipo == 'taller' %}
+        <h2>Registrar mi taller</h2>
+    {% else %}
+        <h2>Crear cuenta de cliente</h2>
+    {% endif %}
+
+    <form method="post">
+        {% csrf_token %}
+        {{ form.as_p }}
+        <button type="submit">Crear cuenta</button>
+    </form>
+
+    {% if tipo == 'taller' %}
+        <p><a href="{% url 'registro_cliente' %}">Quiero registrarme como cliente</a></p>
+    {% else %}
+        <p><a href="{% url 'registro_taller' %}">Tengo un taller</a></p>
+    {% endif %}
+</div>
+{% endblock %}

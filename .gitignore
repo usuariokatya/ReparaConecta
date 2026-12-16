@@ -1,0 +1,17 @@
+# entorno virtual y archivos de python
+venv/
+.venv/
+__pycache__/
+*.py[cod]
+
+# contraseñas (solo se sube el .env.example)
+.env
+
+# base de datos local y fotos subidas
+*.sqlite3
+web/media/
+
+# editores y mac
+.idea/
+.vscode/
+.DS_Store

@@ -1,0 +1,18 @@
+{% extends 'base.html' %}
+
+{% block titulo %}Entrar - ReparaConecta{% endblock %}
+
+{% block contenido %}
+<div class="caja">
+    <h2>Iniciar sesión</h2>
+    <form method="post">
+        {% csrf_token %}
+        {{ form.as_p }}
+        <button type="submit">Entrar</button>
+    </form>
+    <p>¿No tienes cuenta?
+        <a href="{% url 'registro_cliente' %}">Soy cliente</a> |
+        <a href="{% url 'registro_taller' %}">Soy un taller</a>
+    </p>
+</div>
+{% endblock %}
