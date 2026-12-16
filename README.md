@@ -3,7 +3,7 @@
 **Tu dispositivo, reparado.** Antes de decidir, conoce cuánto cuesta y cuánto tiempo tomará.
 
 Proyecto final del ciclo de **Desarrollo de Aplicaciones Multiplataforma (DAM)** · Tunivers Formación · curso 2026/2027
-Autora: **Katya Vargas Piñera**
+Autora: **Katya Thais Vargas Piñera**
 
 ---
 
