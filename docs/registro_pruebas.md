@@ -32,6 +32,7 @@ Sigo el mockup y los ejemplos de `docs/diseno/`. Lo hago pantalla a pantalla, co
 | Paso | Qué he cambiado | Cómo lo compruebo | Resultado | Captura |
 |---|---|---|---|---|
 | 1 | Guía de estilo (letra Inter y colores), cabecera con logo, menú y botones, y pie con la ola verde | Abrir http://127.0.0.1:8000/entrar/ y revisar la cabecera y el pie | OK | diseno_paso1_entrar.png, diseno_paso1_entrar_pie.png |
+| 2 | Página de inicio: portada con la imagen de los dispositivos, ventajas y "¿Cómo funciona?". Después la hice más ancha (máximo 1400 px), recorté bien la imagen para que no se corte el portátil y añadí el menú de hamburguesa para el móvil | Abrir http://127.0.0.1:8000/ sin sesión, en pantalla grande y estrecha | OK | diseno_paso2_inicio_antes.png |
 
 Después del paso 1 subí los 6 commits a GitHub con `git status`, `git log --oneline` y `git push` (capturas: git_status_diseno_paso1.png, git_log_diseno_paso1.png y git_push_diseno_paso1.png).
 
