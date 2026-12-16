@@ -1,5 +1,5 @@
 from django.contrib.auth.models import Group, User
-from django.test import TestCase
+from django.test import TestCase, override_settings
 from django.urls import reverse
 
 from .models import Taller
@@ -142,3 +142,15 @@ class ErroresTest(TestCase):
     def test_pagina_que_no_existe(self):
         respuesta = self.client.get('/esta-pagina-no-existe/')
         self.assertEqual(respuesta.status_code, 404)
+
+    def test_pagina_que_no_existe_con_sesion(self):
+        # Con la sesión iniciada también tiene que dar 404, no el aviso de permiso
+        self.client.login(username='cliente1', password='clave12345')
+        respuesta = self.client.get('/hola')
+        self.assertEqual(respuesta.status_code, 404)
+        self.assertNotContains(respuesta, 'No tienes permiso', status_code=404)
+
+    @override_settings(DEBUG=False)
+    def test_pagina_404_propia(self):
+        respuesta = self.client.get('/hola/')
+        self.assertContains(respuesta, 'Página no encontrada', status_code=404)

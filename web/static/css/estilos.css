@@ -335,3 +335,13 @@ form button[type=submit] { width: 100%; margin-top: 8px; }
     .titulo-rayas { font-size: 28px; gap: 12px; }
     .paso img { width: 90px; }
 }
+
+/* Página de error 404 */
+.pagina-error { text-align: center; }
+.icono-error { width: 90px; }
+.numero-error {
+    font-size: 72px;
+    font-weight: 800;
+    color: var(--naranja);
+    margin: 10px 0 0;
+}

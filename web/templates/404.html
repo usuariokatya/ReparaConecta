@@ -1,0 +1,12 @@
+{% extends 'base.html' %}
+{% load static %}
+
+{% block contenido %}
+<div class="caja caja-estrecha pagina-error">
+    <img src="{% static 'img/icono.svg' %}" alt="" class="icono-error">
+    <p class="numero-error">404</p>
+    <h1>Página no encontrada</h1>
+    <p>La página que buscas no existe o se ha movido.</p>
+    <a href="{% url 'inicio' %}" class="boton">Volver al inicio</a>
+</div>
+{% endblock %}

@@ -12,7 +12,7 @@ Las capturas están en `docs/capturas/`.
 | 1.3 | Cargar los usuarios de prueba del CSV con pandas | Se crean 3 clientes y 2 talleres; si ya existen no se repiten | OK | |
 | 1.4 | Entrar con los 3 clientes de prueba (lucia, marcos y ana) | Cada uno va a "Mis reparaciones" y sale su nombre en la cabecera ("Hola, Lucía", "Hola, Marcos", "Hola, Ana") | OK | inc1_login_lucia.png, inc1_panel_lucia.png, inc1_login_marcos.png, inc1_panel_marcos.png, inc1_login_ana.png, inc1_panel_ana.png |
 | 1.5 | Entrar con los 2 talleres de prueba (tallerpixel y tallerbyte) | Cada uno va a su panel con su nombre, dirección y teléfono (Reparaciones Pixel y Byte Informática) | OK | inc1_login_tallerpixel.png, inc1_panel_tallerpixel.png, inc1_login_tallerbyte.png, inc1_panel_tallerbyte.png |
-| 1.6 | Con un cliente, abrir /taller/ a mano | No le deja entrar | | |
+| 1.6 | Con un cliente, abrir /taller/ a mano | No le deja entrar | OK | error_e9_cliente_en_taller.png |
 | 1.7 | Subir las ramas main y develop al repositorio de GitHub (`git push -u origin main` y `git push -u origin develop`) | Las dos ramas aparecen en https://github.com/usuariokatya/ReparaConecta | OK | inc1_push_main.png, inc1_push_develop.png |
 
 Las 6 pruebas automáticas comprueban:
@@ -43,18 +43,26 @@ Además, he cambiado lo que pasa cuando un usuario entra en un panel que no es e
 
 | N.º | Qué pruebo | Resultado esperado | Resultado | Captura |
 |---|---|---|---|---|
-| E1 | Entrar con una contraseña incorrecta | Se queda en "Iniciar sesión" con un mensaje en rojo | OK | |
-| E2 | Entrar con un usuario que no existe | El mismo mensaje en rojo | OK | |
-| E3 | Pulsar "Entrar" con los campos vacíos | "Este campo es obligatorio" | OK | |
-| E4 | Registrarse con un usuario que ya existe (por ejemplo lucia) | "Ya existe un usuario con este nombre" y no se crea | OK | |
+| E1 | Entrar con una contraseña incorrecta | Se queda en "Iniciar sesión" con un mensaje en rojo | OK | error_e1_contrasena_mal.png |
+| E2 | Entrar con un usuario que no existe | El mismo mensaje en rojo | OK | error_e2_usuario_no_existe.png |
+| E3 | Pulsar "Entrar" con los campos vacíos | El navegador avisa "Completa este campo" y no envía el formulario | OK | error_e3_campos_vacios.png |
+| E4 | Registrarse con un usuario que ya existe (por ejemplo lucia) | "Ya existe un usuario con este nombre" y no se crea | OK | error_e4_usuario_repetido.png |
 | E5 | Registrarse con dos contraseñas distintas | Mensaje de error y no se crea | OK | |
-| E6 | Registrarse con una contraseña fácil (12345678) | Mensaje de error y no se crea | OK | |
+| E6 | Registrarse con una contraseña fácil (12345678) | Mensaje de error y no se crea | OK | error_e6_contrasena_facil.png |
 | E7 | Registrarse con un correo mal escrito | Mensaje de error y no se crea | OK | |
-| E8 | Registrar un taller sin nombre, dirección o teléfono | "Este campo es obligatorio" y no se crea | OK | |
-| E9 | Con un cliente, abrir /taller/ | Vuelve a su panel con el aviso de permiso | OK | |
+| E8 | Registrar un taller sin nombre, dirección o teléfono | El navegador avisa "Completa este campo" y no se crea | OK | error_e8_taller_sin_telefono.png |
+| E9 | Con un cliente, abrir /taller/ | Vuelve a su panel con el aviso de permiso | OK | error_e9_cliente_en_taller.png |
 | E10 | Con un taller, abrir /cliente/ | Vuelve a su panel con el aviso de permiso | OK | |
-| E11 | Abrir una página que no existe | Error 404 | OK | |
+| E11 | Abrir una página que no existe | Página 404 con el estilo de la web | OK | error_e11_404_debug.png (con DEBUG=True) |
 
 Subida a GitHub del Excel de control y del paso 2 del diseño (capturas: git_status_excel.png y git_push_excel.png).
 
 Segunda subida de las pruebas de error a GitHub (captura: git_push_pruebas_error.png).
+
+### Lo que vi al hacer las capturas de error
+
+- Los campos vacíos no llegan a Django: el navegador no deja enviar el formulario porque los campos tienen `required` y sale "Completa este campo".
+- En una captura parecía que /hola llevaba al panel con el aviso de permiso. Lo he comprobado y no es así: la URL estaba escrita en la barra pero todavía no se había pulsado Enter, así que se veía la página anterior. He añadido una prueba automática que entra con un cliente y abre /hola, y da 404 sin el aviso.
+- Con `DEBUG=True` Django enseña su página amarilla de error, que es para programar. He hecho `templates/404.html` con el estilo de la web, que es la que ven los usuarios cuando `DEBUG=False`. También he puesto `ALLOWED_HOSTS` en `settings.py`, porque sin eso Django no arranca con `DEBUG=False`.
+- Para verla en local: `DEBUG=False` en el `.env` y arrancar con `python manage.py runserver --insecure` (sin `--insecure` no carga el CSS cuando DEBUG está apagado). Después hay que volver a poner `DEBUG=True`.
+- Ahora hay 20 pruebas automáticas y pasan todas.
