@@ -86,13 +86,20 @@ Segunda subida de las pruebas de error a GitHub (captura: git_push_pruebas_error
 
 ## Capturas para el informe (16/12/2026)
 
-Todas las capturas se guardan en `docs/capturas` para que se vean en el repositorio, pero en el informe solo pongo las imprescindibles. La lista completa, con una columna "En el informe" (Sí/No), está en la hoja **Capturas** del Excel. Por ahora van al informe estas 15:
+Todas las capturas se guardan en `docs/capturas` para que se vean en el repositorio, pero en el informe solo pongo las imprescindibles. La lista completa, con una columna "En el informe" (Sí/No), está en la hoja **Capturas** del Excel. Por ahora van al informe estas 16:
 
 | Parte | Capturas |
 |---|---|
 | Incremento 1 | inc1_tests_y_servidor.png, inc1_push_main.png, inc1_login_lucia.png, inc1_panel_lucia.png, inc1_panel_tallerpixel.png |
-| Git | git_log_diseno_paso1.png |
+| Git | git_log_diseno_paso1.png, git_readme_main.png |
 | Pruebas de error | error_e1_contrasena_mal.png, error_e4_usuario_repetido.png, error_e9_cliente_en_taller.png |
 | Diseño | diseno_paso1_entrar.png, diseno_paso3_iniciar_sesion.png, diseno_paso3_registro_cliente.png, diseno_paso4_como_funciona.png, diseno_paso4_preguntas.png, diseno_paso4_contacto.png |
 
 Falta una captura de la página de inicio tal y como ha quedado (la que hay es de antes de ajustar el ancho).
+
+## Organización de las ramas (16/12/2026)
+
+- **main**: portada del proyecto, con un README de presentación (de qué va, tecnologías, ramas, estado de los incrementos y capturas). En cada entrega se pasa a main lo que funcione de develop.
+- **develop**: el trabajo del día a día, con el README técnico (cómo arrancarlo y cómo pasar las pruebas).
+
+El commit del README en main lo hice yo desde la terminal de VS Code: `git checkout main`, copiar el README, `git add`, `git commit`, `git push origin main` (commit 94fcd16) y `git checkout develop` para volver. Captura: git_readme_main.png (16/12/2026).
