@@ -34,7 +34,7 @@ Sigo el mockup y los ejemplos de `docs/diseno/`. Lo hago pantalla a pantalla, co
 | 1 | Guía de estilo (letra Inter y colores), cabecera con logo, menú y botones, y pie con la ola verde | Abrir http://127.0.0.1:8000/entrar/ y revisar la cabecera y el pie | OK | diseno_paso1_entrar.png, diseno_paso1_entrar_pie.png |
 | 2 | Página de inicio: portada con la imagen de los dispositivos, ventajas y "¿Cómo funciona?". Después la hice más ancha (máximo 1400 px), recorté bien la imagen para que no se corte el portátil y añadí el menú de hamburguesa para el móvil | Abrir http://127.0.0.1:8000/ sin sesión, en pantalla grande y estrecha | OK | diseno_paso2_inicio_antes.png |
 | 3 | Iniciar sesión y registrarse con pestañas: bienvenida con dibujo a la izquierda (recortado del ejemplo, con las pantallas en blanco y nuestro icono encima) y formulario a la derecha. Se puede entrar con el correo o con el usuario, hay botón para ver la contraseña y "Recordar mi cuenta". Al registrarse se elige "Soy cliente" o "Tengo un taller" y no deja repetir correo | Abrir http://127.0.0.1:8000/entrar/ y /registro/cliente/, entrar con lucia@ejemplo.com, probar una contraseña mal y verlo en el móvil. 6 pruebas automáticas nuevas (`AccesoTest`), 26 en total y pasan todas | OK (16/12/2026) | diseno_paso3_iniciar_sesion.png, diseno_paso3_registro_cliente.png (capturas del 16/12/2026) |
-| 4 | Páginas "Cómo funciona" (los 3 pasos con el dibujo y para quién es), "Preguntas frecuentes" (buscador y acordeón con 6 preguntas, y formulario de contacto al lado) y "Contacto" (datos de ejemplo y formulario). Los mensajes se guardan en la base de datos y se leen en el admin. El menú ya enlaza a las tres y marca en la que estás | Abrir /como-funciona/, /preguntas-frecuentes/ y /contacto/, buscar "garantía", enviar un mensaje y verlo en /admin/. 6 pruebas automáticas nuevas (`PaginasTest`), 32 en total y pasan todas | OK (16/12/2026) | |
+| 4 | Páginas "Cómo funciona" (los 3 pasos con el dibujo y para quién es), "Preguntas frecuentes" (buscador y acordeón con 6 preguntas, y formulario de contacto al lado) y "Contacto" (datos de ejemplo y formulario). Los mensajes se guardan en la base de datos y se leen en el admin. El menú ya enlaza a las tres y marca en la que estás | Abrir /como-funciona/, /preguntas-frecuentes/ y /contacto/, buscar "garantía", enviar un mensaje y verlo en /admin/. 6 pruebas automáticas nuevas (`PaginasTest`), 32 en total y pasan todas | OK (16/12/2026) | diseno_paso4_como_funciona.png, diseno_paso4_como_funciona_abajo.png, diseno_paso4_preguntas.png, diseno_paso4_contacto.png (capturas del 16/12/2026) |
 
 Después del paso 1 subí los 6 commits a GitHub con `git status`, `git log --oneline` y `git push` (capturas: git_status_diseno_paso1.png, git_log_diseno_paso1.png y git_push_diseno_paso1.png).
 
@@ -83,3 +83,16 @@ Segunda subida de las pruebas de error a GitHub (captura: git_push_pruebas_error
 - Las preguntas están en una lista de Python (`paginas/preguntas.py`) y el acordeón usa `<details>` de HTML, sin librerías. El buscador es un poco de JavaScript que oculta las preguntas que no tienen la palabra.
 - Los datos de contacto (correo, teléfono y dirección) son de ejemplo.
 - Fallo que vio K: en su navegador "Cómo funciona" salía sin estilos (los pasos como una lista con "1. 1", "2. 2"). Era la caché: el navegador seguía usando el `estilos.css` de antes, sin las clases nuevas. Lo arreglé añadiendo `?v=4` al enlace del CSS en `base.html`, así cuando cambio el CSS cambio el número y el navegador lo vuelve a descargar. También quité el número que había puesto delante de cada paso, porque los dibujos ya llevan el número.
+
+## Capturas para el informe (16/12/2026)
+
+Todas las capturas se guardan en `docs/capturas` para que se vean en el repositorio, pero en el informe solo pongo las imprescindibles. La lista completa, con una columna "En el informe" (Sí/No), está en la hoja **Capturas** del Excel. Por ahora van al informe estas 15:
+
+| Parte | Capturas |
+|---|---|
+| Incremento 1 | inc1_tests_y_servidor.png, inc1_push_main.png, inc1_login_lucia.png, inc1_panel_lucia.png, inc1_panel_tallerpixel.png |
+| Git | git_log_diseno_paso1.png |
+| Pruebas de error | error_e1_contrasena_mal.png, error_e4_usuario_repetido.png, error_e9_cliente_en_taller.png |
+| Diseño | diseno_paso1_entrar.png, diseno_paso3_iniciar_sesion.png, diseno_paso3_registro_cliente.png, diseno_paso4_como_funciona.png, diseno_paso4_preguntas.png, diseno_paso4_contacto.png |
+
+Falta una captura de la página de inicio tal y como ha quedado (la que hay es de antes de ajustar el ancho).
