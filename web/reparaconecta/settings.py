@@ -146,6 +146,9 @@ MEDIA_URL = 'media/'
 MEDIA_ROOT = BASE_DIR / 'media'
 
 # A dónde va cada uno al entrar y salir
+# Para poder entrar con el correo además de con el usuario
+AUTHENTICATION_BACKENDS = ['usuarios.backends.CorreoOUsuarioBackend']
+
 LOGIN_URL = 'login'
 LOGIN_REDIRECT_URL = 'inicio'
 LOGOUT_REDIRECT_URL = 'login'

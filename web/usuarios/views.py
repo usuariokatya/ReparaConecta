@@ -1,12 +1,25 @@
 from django.contrib import messages
 from django.contrib.auth import login
 from django.contrib.auth.decorators import login_required
+from django.contrib.auth.views import LoginView
 from django.contrib.auth.models import Group
 from django.shortcuts import redirect, render
 
-from .forms import RegistroClienteForm, RegistroTallerForm
+from .forms import EntrarForm, RegistroClienteForm, RegistroTallerForm
 from .models import Taller
 from .roles import GRUPO_CLIENTE, GRUPO_TALLER, es_cliente, es_taller, solo_clientes, solo_talleres
+
+
+class EntrarView(LoginView):
+    template_name = 'usuarios/login.html'
+    form_class = EntrarForm
+    redirect_authenticated_user = True
+
+    def form_valid(self, form):
+        # Si no marca "Recordar mi cuenta" la sesión se borra al cerrar el navegador
+        if not form.cleaned_data.get('recordar'):
+            self.request.session.set_expiry(0)
+        return super().form_valid(form)
 
 
 def registro_cliente(request):

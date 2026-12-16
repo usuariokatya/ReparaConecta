@@ -345,3 +345,100 @@ form button[type=submit] { width: 100%; margin-top: 8px; }
     color: var(--naranja);
     margin: 10px 0 0;
 }
+
+/* ---------- Iniciar sesión y registrarse (paso 3) ---------- */
+.acceso {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 48px;
+    align-items: start;
+    background: var(--crema);
+    border: 1.5px solid var(--verde);
+    border-radius: 20px;
+    padding: 40px;
+}
+.acceso-bienvenida { text-align: center; border-right: 1.5px solid var(--borde); padding-right: 40px; }
+.acceso-bienvenida h1 { font-size: clamp(34px, 3.6vw, 54px); line-height: 1.05; margin: 0 0 16px; color: var(--verde); }
+.acceso-bienvenida h1 .verde { color: var(--verde); }
+.acceso-bienvenida h1 .naranja { color: var(--naranja); }
+.acceso-bienvenida p { font-size: 20px; margin: 0 auto 20px; max-width: 460px; }
+
+/* el dibujo tiene las pantallas en blanco y encima pongo nuestro icono */
+.acceso-dibujo { position: relative; }
+.acceso-dibujo img { display: block; width: 100%; }
+.acceso-dibujo .logo-portatil, .acceso-dibujo .logo-movil {
+    position: absolute;
+    transform: translate(-50%, -50%);
+}
+.acceso-dibujo .logo-portatil { left: 48%; top: 44%; width: 18%; }
+.acceso-dibujo .logo-movil { left: 83.5%; top: 56%; width: 9%; }
+
+/* pestañas */
+.pestanas { display: flex; }
+.pestana {
+    flex: 1;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 10px;
+    padding: 14px;
+    font-weight: 600;
+    font-size: 17px;
+    color: var(--texto);
+    text-decoration: none;
+    background: #efe7df;
+    border-radius: 14px 14px 0 0;
+}
+.pestana img { width: 22px; }
+.pestana.activa { background: var(--verde); color: white; }
+.pestana.activa img { filter: brightness(0) invert(1); }  /* icono en blanco */
+.pestana-contenido {
+    background: white;
+    border: 1.5px solid var(--borde);
+    border-top: none;
+    border-radius: 0 0 14px 14px;
+    padding: 28px;
+}
+.pestana-contenido h2 { margin-top: 0; }
+
+.oculto { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); }
+
+/* campos con icono a la izquierda */
+.campo-icono { position: relative; margin: 14px 0; }
+.campo-icono > img { position: absolute; left: 14px; top: 50%; transform: translateY(-50%); width: 20px; }
+.campo-icono input { padding: 14px 44px 14px 46px; }
+.ver-contrasena, .ver-contrasena:hover {
+    position: absolute;
+    right: 8px;
+    top: 50%;
+    transform: translateY(-50%);
+    background: none;
+    border: none;
+    padding: 6px;
+}
+.ver-contrasena img { width: 20px; }
+
+.recordar { display: flex; align-items: center; gap: 8px; font-weight: 400; margin: 6px 0 12px; }
+.recordar input { width: 18px; height: 18px; }
+
+/* elegir cliente o taller al registrarse */
+.tipo-cuenta { display: flex; gap: 8px; margin-bottom: 8px; }
+.tipo-cuenta a {
+    flex: 1;
+    text-align: center;
+    padding: 10px;
+    border: 2px solid var(--verde);
+    border-radius: 10px;
+    color: var(--verde);
+    font-weight: 600;
+    text-decoration: none;
+}
+.tipo-cuenta a.elegido { background: var(--extra); }
+
+@media (max-width: 860px) {
+    .acceso { grid-template-columns: 1fr; padding: 20px; gap: 24px; }
+    .acceso-bienvenida { border-right: none; padding-right: 0; }
+    .acceso-bienvenida p { font-size: 17px; }
+    .pestana { font-size: 15px; padding: 12px 8px; gap: 6px; white-space: nowrap; }
+    .pestana-contenido { padding: 20px 16px; }
+}

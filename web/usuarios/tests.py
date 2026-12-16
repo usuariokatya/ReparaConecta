@@ -154,3 +154,43 @@ class ErroresTest(TestCase):
     def test_pagina_404_propia(self):
         respuesta = self.client.get('/hola/')
         self.assertContains(respuesta, 'Página no encontrada', status_code=404)
+
+
+class AccesoTest(TestCase):
+    # Paso 3: entrar con el correo, "Recordar mi cuenta" y correo repetido
+
+    def setUp(self):
+        self.cliente = User.objects.create_user('cliente1', email='c1@ejemplo.com', password='clave12345')
+        self.cliente.groups.add(Group.objects.get(name='cliente'))
+
+    def test_entrar_con_el_correo(self):
+        respuesta = self.client.post(reverse('login'), {'username': 'C1@ejemplo.com', 'password': 'clave12345'})
+        self.assertRedirects(respuesta, reverse('inicio'), fetch_redirect_response=False)
+
+    def test_correo_con_contrasena_mal(self):
+        respuesta = self.client.post(reverse('login'), {'username': 'c1@ejemplo.com', 'password': 'mal'})
+        self.assertContains(respuesta, 'no son correctos')
+
+    def test_sin_recordar_la_sesion_acaba_al_cerrar_el_navegador(self):
+        self.client.post(reverse('login'), {'username': 'cliente1', 'password': 'clave12345'})
+        self.assertTrue(self.client.session.get_expire_at_browser_close())
+
+    def test_recordar_mi_cuenta(self):
+        self.client.post(reverse('login'), {'username': 'cliente1', 'password': 'clave12345', 'recordar': 'on'})
+        self.assertFalse(self.client.session.get_expire_at_browser_close())
+
+    def test_registro_con_correo_repetido(self):
+        respuesta = self.client.post(reverse('registro_cliente'), {
+            'username': 'otro', 'first_name': 'Otro', 'email': 'c1@ejemplo.com',
+            'password1': 'Prueba2027!', 'password2': 'Prueba2027!',
+        })
+        self.assertContains(respuesta, 'Ya hay una cuenta con este correo.')
+        self.assertFalse(User.objects.filter(username='otro').exists())
+
+    def test_pestanas(self):
+        respuesta = self.client.get(reverse('login'))
+        self.assertContains(respuesta, 'Inicia sesión en tu cuenta')
+        self.assertContains(respuesta, 'Recordar mi cuenta')
+        respuesta = self.client.get(reverse('registro_taller'))
+        self.assertContains(respuesta, 'Tengo un taller')
+        self.assertContains(respuesta, 'Nombre del taller')

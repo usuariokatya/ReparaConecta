@@ -1,25 +1,48 @@
-{% extends 'base.html' %}
+{% extends 'usuarios/acceso.html' %}
 {% load static %}
 
-{% block titulo %}Entrar - ReparaConecta{% endblock %}
+{% block titulo %}Iniciar sesión - ReparaConecta{% endblock %}
+{% block pestana_entrar %}activa{% endblock %}
 
-{% block contenido %}
-<div class="portada">
-    <img class="logo-grande" src="{% static 'img/logo_vertical.svg' %}" alt="ReparaConecta">
-    <h1>Tu dispositivo, reparado.</h1>
-</div>
-<p class="eslogan">Antes de decidir, conoce cuánto cuesta y cuánto tiempo tomará.</p>
+{% block formulario %}
+<h2>Inicia sesión en tu cuenta</h2>
+<p class="texto-aux">Accede para gestionar tus solicitudes y hacer seguimiento.</p>
 
-<div class="caja caja-estrecha">
-    <h2>Iniciar sesión</h2>
-    <form method="post">
-        {% csrf_token %}
-        {{ form.as_p }}
-        <button type="submit">Entrar</button>
-    </form>
-    <p class="centrado">¿No tienes cuenta?<br>
-        <a href="{% url 'registro_cliente' %}">Soy cliente</a> ·
-        <a href="{% url 'registro_taller' %}">Tengo un taller</a>
-    </p>
-</div>
+<form method="post">
+    {% csrf_token %}
+    <input type="hidden" name="next" value="{{ next }}">
+    {{ form.non_field_errors }}
+
+    <label class="oculto" for="{{ form.username.id_for_label }}">{{ form.username.label }}</label>
+    <div class="campo-icono">
+        <img src="{% static 'img/correo.svg' %}" alt="">
+        {{ form.username }}
+    </div>
+    {{ form.username.errors }}
+
+    <label class="oculto" for="{{ form.password.id_for_label }}">{{ form.password.label }}</label>
+    <div class="campo-icono">
+        <img src="{% static 'img/candado.svg' %}" alt="">
+        {{ form.password }}
+        <button type="button" class="ver-contrasena" aria-label="Ver la contraseña"
+                onclick="verContrasena('{{ form.password.id_for_label }}')">
+            <img src="{% static 'img/ojo.svg' %}" alt="">
+        </button>
+    </div>
+    {{ form.password.errors }}
+
+    <label class="recordar">{{ form.recordar }} {{ form.recordar.label }}</label>
+
+    <button type="submit"><img class="icono-boton" src="{% static 'img/entrar.svg' %}" alt=""> Iniciar sesión</button>
+</form>
+
+<p class="centrado">¿No tienes cuenta? <a href="{% url 'registro_cliente' %}">Regístrate aquí</a></p>
+
+<script>
+    // Enseña u oculta la contraseña al pulsar el ojo
+    function verContrasena(id) {
+        const campo = document.getElementById(id);
+        campo.type = campo.type === 'password' ? 'text' : 'password';
+    }
+</script>
 {% endblock %}

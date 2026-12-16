@@ -33,6 +33,7 @@ Sigo el mockup y los ejemplos de `docs/diseno/`. Lo hago pantalla a pantalla, co
 |---|---|---|---|---|
 | 1 | Guía de estilo (letra Inter y colores), cabecera con logo, menú y botones, y pie con la ola verde | Abrir http://127.0.0.1:8000/entrar/ y revisar la cabecera y el pie | OK | diseno_paso1_entrar.png, diseno_paso1_entrar_pie.png |
 | 2 | Página de inicio: portada con la imagen de los dispositivos, ventajas y "¿Cómo funciona?". Después la hice más ancha (máximo 1400 px), recorté bien la imagen para que no se corte el portátil y añadí el menú de hamburguesa para el móvil | Abrir http://127.0.0.1:8000/ sin sesión, en pantalla grande y estrecha | OK | diseno_paso2_inicio_antes.png |
+| 3 | Iniciar sesión y registrarse con pestañas: bienvenida con dibujo a la izquierda (recortado del ejemplo, con las pantallas en blanco y nuestro icono encima) y formulario a la derecha. Se puede entrar con el correo o con el usuario, hay botón para ver la contraseña y "Recordar mi cuenta". Al registrarse se elige "Soy cliente" o "Tengo un taller" y no deja repetir correo | Abrir http://127.0.0.1:8000/entrar/ y /registro/cliente/, entrar con lucia@ejemplo.com, probar una contraseña mal y verlo en el móvil. 6 pruebas automáticas nuevas (`AccesoTest`), 26 en total y pasan todas | OK (16/12/2026) | |
 
 Después del paso 1 subí los 6 commits a GitHub con `git status`, `git log --oneline` y `git push` (capturas: git_status_diseno_paso1.png, git_log_diseno_paso1.png y git_push_diseno_paso1.png).
 
@@ -67,3 +68,9 @@ Segunda subida de las pruebas de error a GitHub (captura: git_push_pruebas_error
 - Con `DEBUG=True` Django enseña su página amarilla de error, que es para programar. He hecho `templates/404.html` con el estilo de la web, que es la que ven los usuarios cuando `DEBUG=False`. También he puesto `ALLOWED_HOSTS` en `settings.py`, porque sin eso Django no arranca con `DEBUG=False`.
 - Para verla en local: `DEBUG=False` en el `.env` y arrancar con `python manage.py runserver --insecure` (sin `--insecure` no carga el CSS cuando DEBUG está apagado). Después hay que volver a poner `DEBUG=True`.
 - Ahora hay 20 pruebas automáticas y pasan todas.
+
+### Paso 3 del diseño (16/12/2026)
+
+- Para entrar con el correo he hecho `usuarios/backends.py`: si lo que se escribe tiene una @ busca la cuenta por el correo. Por eso al registrarse ya no se puede repetir un correo ("Ya hay una cuenta con este correo.").
+- "Recordar mi cuenta": si no se marca, la sesión se borra al cerrar el navegador (`set_expiry(0)`). Si se marca, dura lo normal de Django (2 semanas).
+- No he puesto los botones de Google y Microsoft del ejemplo ni "¿Olvidaste tu contraseña?", porque necesitan servicios de fuera o enviar correos.

@@ -1,0 +1,6 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="#007070">
+  <!-- persona con un más para la pestaña de registrarse -->
+  <circle cx="10" cy="8" r="4.5"/>
+  <path d="M1 21c0-4.5 4-7 9-7s9 2.5 9 7z"/>
+  <path d="M19 3h2v3h3v2h-3v3h-2V8h-3V6h3z"/>
+</svg>

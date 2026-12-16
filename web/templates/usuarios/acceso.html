@@ -1,0 +1,35 @@
+{% extends 'base.html' %}
+{% load static %}
+
+{% comment %}
+Plantilla común de "Iniciar sesión" y "Registrarse": a la izquierda la bienvenida
+con el dibujo y a la derecha las pestañas con el formulario.
+{% endcomment %}
+
+{% block contenido %}
+<div class="acceso">
+    <div class="acceso-bienvenida">
+        <h1>Bienvenido a<br><span class="verde">Repara</span><span class="naranja">Conecta</span></h1>
+        <p>Antes de decidir, conoce cuánto cuesta y cuánto tiempo tomará.</p>
+        <div class="acceso-dibujo">
+            <img src="{% static 'img/acceso.png' %}" alt="Portátil y móvil con el logo de ReparaConecta">
+            <img class="logo-portatil" src="{% static 'img/icono.svg' %}" alt="">
+            <img class="logo-movil" src="{% static 'img/icono.svg' %}" alt="">
+        </div>
+    </div>
+
+    <div class="acceso-formulario">
+        <div class="pestanas">
+            <a class="pestana {% block pestana_entrar %}{% endblock %}" href="{% url 'login' %}">
+                <img src="{% static 'img/usuario.svg' %}" alt=""> Iniciar sesión
+            </a>
+            <a class="pestana {% block pestana_registro %}{% endblock %}" href="{% url 'registro_cliente' %}">
+                <img src="{% static 'img/usuario_mas.svg' %}" alt=""> Registrarse
+            </a>
+        </div>
+        <div class="pestana-contenido">
+            {% block formulario %}{% endblock %}
+        </div>
+    </div>
+</div>
+{% endblock %}
