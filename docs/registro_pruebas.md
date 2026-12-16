@@ -34,3 +34,23 @@ Sigo el mockup y los ejemplos de `docs/diseno/`. Lo hago pantalla a pantalla, co
 | 1 | Guía de estilo (letra Inter y colores), cabecera con logo, menú y botones, y pie con la ola verde | Abrir http://127.0.0.1:8000/entrar/ y revisar la cabecera y el pie | OK | diseno_paso1_entrar.png, diseno_paso1_entrar_pie.png |
 
 Después del paso 1 subí los 6 commits a GitHub con `git status`, `git log --oneline` y `git push` (capturas: git_status_diseno_paso1.png, git_log_diseno_paso1.png y git_push_diseno_paso1.png).
+
+## Pruebas de error (16/12/2026)
+
+Compruebo que la web avisa cuando algo está mal y no deja seguir. Hay 11 pruebas automáticas nuevas (`ErroresTest` en `web/usuarios/tests.py`); en total son 18 y pasan todas.
+
+Además, he cambiado lo que pasa cuando un usuario entra en un panel que no es el suyo: antes le mandaba a la página de entrar sin decir nada y ahora vuelve a su panel con el aviso "No tienes permiso para entrar en esa página.".
+
+| N.º | Qué pruebo | Resultado esperado | Resultado | Captura |
+|---|---|---|---|---|
+| E1 | Entrar con una contraseña incorrecta | Se queda en "Iniciar sesión" con un mensaje en rojo | OK | |
+| E2 | Entrar con un usuario que no existe | El mismo mensaje en rojo | OK | |
+| E3 | Pulsar "Entrar" con los campos vacíos | "Este campo es obligatorio" | OK | |
+| E4 | Registrarse con un usuario que ya existe (por ejemplo lucia) | "Ya existe un usuario con este nombre" y no se crea | OK | |
+| E5 | Registrarse con dos contraseñas distintas | Mensaje de error y no se crea | OK | |
+| E6 | Registrarse con una contraseña fácil (12345678) | Mensaje de error y no se crea | OK | |
+| E7 | Registrarse con un correo mal escrito | Mensaje de error y no se crea | OK | |
+| E8 | Registrar un taller sin nombre, dirección o teléfono | "Este campo es obligatorio" y no se crea | OK | |
+| E9 | Con un cliente, abrir /taller/ | Vuelve a su panel con el aviso de permiso | OK | |
+| E10 | Con un taller, abrir /cliente/ | Vuelve a su panel con el aviso de permiso | OK | |
+| E11 | Abrir una página que no existe | Error 404 | OK | |

@@ -52,7 +52,7 @@
 
     <main>
         {% for mensaje in messages %}
-            <div class="mensaje">{{ mensaje }}</div>
+            <div class="mensaje {{ mensaje.tags }}">{{ mensaje }}</div>
         {% endfor %}
 
         {% block contenido %}{% endblock %}
