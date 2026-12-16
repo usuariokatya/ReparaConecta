@@ -1,5 +1,5 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 470 100">
-<!-- Logo en horizontal para la cabecera -->
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 270 100">
+<!-- Logo para la cabecera: "repara" encima de "conecta", como en el mockup -->
   <defs>
     <!-- hueco de la boca de la llave -->
     <mask id="boca">
@@ -16,5 +16,6 @@
   <line x1="62" y1="86" x2="88" y2="62" stroke="#FF8C00" stroke-width="7" stroke-linecap="round"/>
   <circle cx="62" cy="86" r="8" fill="#FF8C00"/>
   <circle cx="88" cy="62" r="10" fill="#FF8C00"/>
-  <text x="108" y="68" font-family="Nunito, Arial Rounded MT Bold, Arial, sans-serif" font-weight="800" font-size="44"><tspan fill="#007070">repara</tspan><tspan fill="#FF8C00">conecta</tspan></text>
+  <text x="106" y="46" font-family="Inter, Arial, sans-serif" font-weight="800" font-size="38" fill="#007070">repara</text>
+  <text x="106" y="84" font-family="Inter, Arial, sans-serif" font-weight="800" font-size="38" fill="#FF8C00">conecta</text>
 </svg>

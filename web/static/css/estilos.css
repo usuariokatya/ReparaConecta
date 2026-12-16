@@ -1,142 +1,197 @@
-/* ==============================================
+/* =========================================================
    Estilos de ReparaConecta
-   Colores de la identidad visual del plan de empresa
-   ============================================== */
+   Sigo la "Guía de estilo" del mockup (docs/diseno/mockup.png)
+   ========================================================= */
 :root {
-    --verde: #007070;        /* principal: confianza y sostenibilidad */
-    --verde-claro: #e0f0ef;
+    /* paleta de colores */
+    --verde: #007070;        /* principal */
+    --verde-oscuro: #005c5c;
+    --extra: #E0F5F1;        /* fondos suaves, iconos */
     --naranja: #FF8C00;      /* acento: botones y acciones */
-    --naranja-oscuro: #e07b00;
+    --naranja-oscuro: #e67e00;
     --crema: #FDF1E8;        /* fondo */
-    --texto: #2f3b3b;
-    --gris: #6b7676;
+    --texto: #252B35;
+    --texto-aux: #6b7280;
+    --borde: #e5e7eb;
+
+    /* colores de los estados */
+    --pendiente: #FFE7C2;
+    --en-proceso: #DCE9FF;
+    --finalizada: #D5F5E3;
     --rojo: #c0392b;
+
+    /* espaciados (base 8px) y radios */
+    --esp: 8px;
+    --radio: 14px;
 }
 
 * { box-sizing: border-box; }
 
 body {
     margin: 0;
-    font-family: 'Nunito', Arial, Helvetica, sans-serif;
+    font-family: 'Inter', Arial, Helvetica, sans-serif;
+    font-size: 16px;
     background: var(--crema);
     color: var(--texto);
     line-height: 1.5;
+    min-height: 100vh;
+    display: flex;
+    flex-direction: column;
 }
 
-h1, h2, h3 {
-    color: var(--verde);
-    font-weight: 800;
-    margin-top: 0;
-}
+/* ---------- Tipografía ---------- */
+h1, h2, h3 { color: var(--verde); font-weight: 800; margin-top: 0; line-height: 1.2; }
+h1 { font-size: 44px; }
+h2 { font-size: 30px; }
+h3 { font-size: 22px; }
+.texto-aux { font-size: 14px; color: var(--texto-aux); }
 
-a { color: var(--verde); font-weight: 700; }
+a { color: var(--verde); font-weight: 600; }
 
 /* ---------- Cabecera ---------- */
-header {
+.cabecera {
     background: white;
-    border-bottom: 3px solid var(--verde);
-    padding: 10px 24px;
+    padding: calc(var(--esp) * 1.5) calc(var(--esp) * 4);
     display: flex;
-    justify-content: space-between;
     align-items: center;
+    gap: calc(var(--esp) * 4);
+    box-shadow: 0 2px 8px rgba(0, 0, 0, 0.05);
 }
 
-.logo img { height: 44px; display: block; }
+.logo img { height: 46px; display: block; }
 
-nav { display: flex; align-items: center; gap: 14px; }
-nav a { text-decoration: none; }
-nav form { margin: 0; }
+.menu { display: flex; gap: calc(var(--esp) * 3); flex: 1; }
+.menu a { color: var(--texto); text-decoration: none; font-size: 15px; font-weight: 500; }
+.menu a:hover { color: var(--verde); }
+
+.cuenta { display: flex; align-items: center; gap: var(--esp); }
+.cuenta form { margin: 0; }
+.saludo { font-size: 15px; margin-right: var(--esp); }
 
 /* ---------- Contenido ---------- */
 main {
-    max-width: 760px;
-    margin: 32px auto;
-    padding: 0 16px;
+    width: 100%;
+    max-width: 1100px;
+    margin: 0 auto;
+    padding: calc(var(--esp) * 5) calc(var(--esp) * 2);
+    flex: 1;
 }
 
-/* tarjeta con borde verde redondeado, como en la identidad visual */
+/* tarjeta blanca */
 .caja {
     background: white;
-    border: 2px solid var(--verde);
-    border-radius: 18px;
-    padding: 24px 28px;
-    margin-bottom: 20px;
+    border-radius: var(--radio);
+    padding: calc(var(--esp) * 3);
+    margin-bottom: calc(var(--esp) * 3);
+    box-shadow: 0 4px 16px rgba(0, 0, 0, 0.06);
 }
 
 .caja-estrecha { max-width: 440px; margin-left: auto; margin-right: auto; }
 
-.eslogan {
-    text-align: center;
-    color: var(--gris);
-    margin: -4px 0 24px;
-}
+.eslogan { text-align: center; color: var(--texto-aux); margin: -4px 0 24px; }
 
-/* bloque grande de bienvenida */
-.portada {
-    text-align: center;
-    padding: 36px 20px;
-}
+.portada { text-align: center; padding: 36px 20px; }
 .portada img { width: 90px; }
 .portada img.logo-grande { width: 300px; }
-.portada h1 { font-size: 30px; margin: 10px 0 4px; }
+.portada h1 { font-size: 32px; margin: 10px 0 4px; }
 .portada p { font-size: 18px; margin: 0 0 20px; }
 
-/* ---------- Botones (naranja tipo píldora) ---------- */
+/* ---------- Botones ---------- */
 .boton, button {
     background: var(--naranja);
     color: white;
-    border: none;
-    border-radius: 999px;
-    padding: 10px 26px;
+    border: 2px solid var(--naranja);
+    border-radius: 10px;
+    padding: 10px 24px;
     font-family: inherit;
     font-size: 16px;
-    font-weight: 800;
+    font-weight: 700;
     cursor: pointer;
     text-decoration: none;
-    display: inline-block;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 6px;
 }
-.boton:hover, button:hover { background: var(--naranja-oscuro); }
+.boton:hover, button:hover { background: var(--naranja-oscuro); border-color: var(--naranja-oscuro); }
 
-.boton-pequeno { padding: 4px 16px; font-size: 14px; }
-
-/* botón secundario con borde, por ejemplo "Salir" */
-.boton-borde {
+.boton-secundario, button.boton-secundario {
     background: white;
     color: var(--verde);
     border: 2px solid var(--verde);
+    border-radius: 10px;
+    padding: 10px 24px;
+    font-weight: 700;
+    text-decoration: none;
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
 }
-.boton-borde:hover { background: var(--verde-claro); }
+.boton-secundario:hover, button.boton-secundario:hover { background: var(--extra); border-color: var(--verde); }
+
+.boton-pequeno, button.boton-pequeno { padding: 6px 14px; font-size: 14px; }
+.icono-boton { width: 15px; height: 15px; }
 
 /* ---------- Formularios ---------- */
 form p { margin: 12px 0; }
-form label { display: block; font-weight: 700; margin-bottom: 4px; }
+form label { display: block; font-weight: 600; font-size: 14px; margin-bottom: 4px; }
 form input, form select, form textarea {
     width: 100%;
     padding: 10px 12px;
-    border: 1.5px solid #cfd8d8;
+    border: 1.5px solid var(--borde);
     border-radius: 10px;
     font-family: inherit;
     font-size: 15px;
+    background: white;
 }
-form input:focus, form textarea:focus {
-    outline: none;
-    border-color: var(--verde);
-}
+form input:focus, form select:focus, form textarea:focus { outline: none; border-color: var(--verde); }
+form input[type=checkbox] { width: auto; }
 form button[type=submit] { width: 100%; margin-top: 8px; }
-nav form button[type=submit] { width: auto; margin: 0; }
+.cuenta form button[type=submit] { width: auto; margin: 0; }
 
-.helptext, form ul { font-size: 13px; color: var(--gris); }
+.helptext, form ul { font-size: 13px; color: var(--texto-aux); }
 .errorlist { color: var(--rojo); font-size: 14px; padding-left: 18px; }
+
+/* ---------- Estados (etiquetas de color) ---------- */
+.estado {
+    display: inline-block;
+    padding: 2px 12px;
+    border-radius: 999px;
+    font-size: 13px;
+    font-weight: 600;
+}
+.estado-pendiente { background: var(--pendiente); color: #8a5300; }
+.estado-en-proceso { background: var(--en-proceso); color: #1d4ed8; }
+.estado-finalizada { background: var(--finalizada); color: #1e7a46; }
 
 /* ---------- Mensajes ---------- */
 .mensaje {
-    background: var(--verde-claro);
+    background: var(--extra);
     border-left: 5px solid var(--verde);
     border-radius: 8px;
     padding: 12px 16px;
     margin-bottom: 18px;
 }
-
-.aviso { color: var(--rojo); font-weight: 700; }
-.vacio { color: var(--gris); font-style: italic; }
+.aviso { color: var(--rojo); font-weight: 600; }
+.vacio { color: var(--texto-aux); font-style: italic; }
 .centrado { text-align: center; }
+
+/* ---------- Pie con ola ---------- */
+.pie { margin-top: auto; }
+.pie svg { display: block; width: 100%; height: 60px; }
+.pie-texto {
+    background: var(--verde);
+    color: white;
+    text-align: center;
+    font-size: 13px;
+    padding: 4px 0 14px;
+}
+
+/* ---------- Móvil ---------- */
+@media (max-width: 800px) {
+    .cabecera { flex-wrap: wrap; padding: 12px 16px; gap: 12px; }
+    .menu { order: 3; width: 100%; overflow-x: auto; gap: 16px; }
+    .cuenta { margin-left: auto; }
+    h1 { font-size: 32px; }
+    h2 { font-size: 24px; }
+}

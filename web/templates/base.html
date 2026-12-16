@@ -6,26 +6,40 @@
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>{% block titulo %}ReparaConecta{% endblock %}</title>
     <link rel="icon" href="{% static 'img/icono_app.svg' %}" type="image/svg+xml">
-    <!-- Tipografía redondeada parecida a la del plan de empresa -->
+    <!-- Tipografía de la guía de estilo: Inter -->
     <link rel="preconnect" href="https://fonts.googleapis.com">
-    <link href="https://fonts.googleapis.com/css2?family=Nunito:wght@400;700;800&display=swap" rel="stylesheet">
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
     <link rel="stylesheet" href="{% static 'css/estilos.css' %}">
 </head>
 <body>
-    <header>
+    <header class="cabecera">
         <a class="logo" href="{% url 'inicio' %}"><img src="{% static 'img/logo.svg' %}" alt="ReparaConecta"></a>
-        <nav>
+
+        <!-- TODO: los enlaces de Talleres, Cómo funciona, Preguntas y Contacto se activan en los siguientes pasos -->
+        <nav class="menu">
+            <a href="{% url 'inicio' %}">Inicio</a>
+            <a href="#">Talleres</a>
+            <a href="#">Cómo funciona</a>
+            <a href="#">Preguntas frecuentes</a>
+            <a href="#">Contacto</a>
+        </nav>
+
+        <div class="cuenta">
             {% if user.is_authenticated %}
-                <span>Hola, {{ user.first_name|default:user.username }}</span>
+                <span class="saludo">Hola, {{ user.first_name|default:user.username }}</span>
                 <form action="{% url 'logout' %}" method="post">
                     {% csrf_token %}
-                    <button type="submit" class="boton-borde boton-pequeno">Salir</button>
+                    <button type="submit" class="boton-secundario boton-pequeno">Cerrar sesión</button>
                 </form>
             {% else %}
-                <a href="{% url 'login' %}">Entrar</a>
-                <a class="boton boton-pequeno" href="{% url 'registro_cliente' %}">Registrarse</a>
+                <a class="boton-secundario boton-pequeno" href="{% url 'login' %}">
+                    <img class="icono-boton" src="{% static 'img/usuario.svg' %}" alt=""> Iniciar sesión
+                </a>
+                <a class="boton boton-pequeno" href="{% url 'registro_cliente' %}">
+                    <img class="icono-boton" src="{% static 'img/usuario_blanco.svg' %}" alt=""> Registrarse
+                </a>
             {% endif %}
-        </nav>
+        </div>
     </header>
 
     <main>
@@ -35,5 +49,13 @@
 
         {% block contenido %}{% endblock %}
     </main>
+
+    <!-- ola verde del pie, como en el mockup -->
+    <footer class="pie">
+        <svg viewBox="0 0 1440 80" preserveAspectRatio="none">
+            <path d="M0 40 C 360 90, 720 0, 1080 30 S 1440 50, 1440 50 L1440 80 L0 80 Z" fill="#007070"/>
+        </svg>
+        <div class="pie-texto">© 2027 ReparaConecta · Proyecto final DAM · Katya Vargas Piñera</div>
+    </footer>
 </body>
 </html>

@@ -1,0 +1,5 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="#007070">
+  <!-- icono de persona para los botones -->
+  <circle cx="12" cy="8" r="4.5"/>
+  <path d="M3 21c0-4.5 4-7 9-7s9 2.5 9 7z"/>
+</svg>
