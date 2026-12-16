@@ -82,3 +82,4 @@ Segunda subida de las pruebas de error a GitHub (captura: git_push_pruebas_error
 - Los mensajes de contacto se guardan en el modelo `MensajeContacto` (nombre, correo, mensaje, fecha y si está leído). No se envía ningún correo de verdad.
 - Las preguntas están en una lista de Python (`paginas/preguntas.py`) y el acordeón usa `<details>` de HTML, sin librerías. El buscador es un poco de JavaScript que oculta las preguntas que no tienen la palabra.
 - Los datos de contacto (correo, teléfono y dirección) son de ejemplo.
+- Fallo que vio K: en su navegador "Cómo funciona" salía sin estilos (los pasos como una lista con "1. 1", "2. 2"). Era la caché: el navegador seguía usando el `estilos.css` de antes, sin las clases nuevas. Lo arreglé añadiendo `?v=4` al enlace del CSS en `base.html`, así cuando cambio el CSS cambio el número y el navegador lo vuelve a descargar. También quité el número que había puesto delante de cada paso, porque los dibujos ya llevan el número.

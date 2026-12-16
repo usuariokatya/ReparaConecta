@@ -460,18 +460,6 @@ form button[type=submit] { width: 100%; margin-top: 8px; }
 
 .pasos-lista { list-style: none; padding: 0; margin: 0; }
 .pasos-lista li { display: flex; align-items: center; gap: 16px; margin-bottom: 20px; }
-.pasos-lista .numero {
-    flex-shrink: 0;
-    width: 36px;
-    height: 36px;
-    border-radius: 50%;
-    background: var(--verde);
-    color: white;
-    font-weight: 700;
-    display: flex;
-    align-items: center;
-    justify-content: center;
-}
 .pasos-lista img { width: 90px; flex-shrink: 0; }
 .pasos-lista h3 { margin: 0 0 4px; color: var(--texto); }
 .pasos-lista p { margin: 0; }

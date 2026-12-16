@@ -9,7 +9,8 @@
     <!-- Tipografía de la guía de estilo: Inter -->
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
-    <link rel="stylesheet" href="{% static 'css/estilos.css' %}">
+    <!-- el ?v= es para que el navegador no use el CSS antiguo guardado en caché; lo subo cuando cambio el CSS -->
+    <link rel="stylesheet" href="{% static 'css/estilos.css' %}?v=4">
 </head>
 <body>
     <header class="cabecera">
