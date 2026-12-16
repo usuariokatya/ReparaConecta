@@ -47,13 +47,13 @@ Además, he cambiado lo que pasa cuando un usuario entra en un panel que no es e
 | E2 | Entrar con un usuario que no existe | El mismo mensaje en rojo | OK | error_e2_usuario_no_existe.png |
 | E3 | Pulsar "Entrar" con los campos vacíos | El navegador avisa "Completa este campo" y no envía el formulario | OK | error_e3_campos_vacios.png |
 | E4 | Registrarse con un usuario que ya existe (por ejemplo lucia) | "Ya existe un usuario con este nombre" y no se crea | OK | error_e4_usuario_repetido.png |
-| E5 | Registrarse con dos contraseñas distintas | Mensaje de error y no se crea | OK | |
+| E5 | Registrarse con dos contraseñas distintas | Mensaje de error y no se crea | OK | Sin captura (comprobado con la prueba automática) |
 | E6 | Registrarse con una contraseña fácil (12345678) | Mensaje de error y no se crea | OK | error_e6_contrasena_facil.png |
-| E7 | Registrarse con un correo mal escrito | Mensaje de error y no se crea | OK | |
+| E7 | Registrarse con un correo mal escrito | Mensaje de error y no se crea | OK | Sin captura (comprobado con la prueba automática) |
 | E8 | Registrar un taller sin nombre, dirección o teléfono | El navegador avisa "Completa este campo" y no se crea | OK | error_e8_taller_sin_telefono.png |
 | E9 | Con un cliente, abrir /taller/ | Vuelve a su panel con el aviso de permiso | OK | error_e9_cliente_en_taller.png |
-| E10 | Con un taller, abrir /cliente/ | Vuelve a su panel con el aviso de permiso | OK | |
-| E11 | Abrir una página que no existe | Página 404 con el estilo de la web | OK | error_e11_404_debug.png (con DEBUG=True) |
+| E10 | Con un taller, abrir /cliente/ | Vuelve a su panel con el aviso de permiso | OK | Sin captura (comprobado con la prueba automática) |
+| E11 | Abrir una página que no existe | Página 404 con el estilo de la web | OK | error_e11_404_debug.png (con DEBUG=True). La 404 nueva, sin captura (comprobada con la prueba automática `test_pagina_404_propia`) |
 
 Subida a GitHub del Excel de control y del paso 2 del diseño (capturas: git_status_excel.png y git_push_excel.png).
 
