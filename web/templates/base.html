@@ -5,11 +5,12 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>{% block titulo %}ReparaConecta{% endblock %}</title>
+    <link rel="icon" href="{% static 'img/icono.svg' %}" type="image/svg+xml">
     <link rel="stylesheet" href="{% static 'css/estilos.css' %}">
 </head>
 <body>
     <header>
-        <a class="logo" href="{% url 'inicio' %}">ReparaConecta</a>
+        <a class="logo" href="{% url 'inicio' %}"><img src="{% static 'img/logo.svg' %}" alt="ReparaConecta"></a>
         <nav>
             {% if user.is_authenticated %}
                 Hola, {{ user.username }}
