@@ -32,3 +32,5 @@ Sigo el mockup y los ejemplos de `docs/diseno/`. Lo hago pantalla a pantalla, co
 | Paso | Qué he cambiado | Cómo lo compruebo | Resultado | Captura |
 |---|---|---|---|---|
 | 1 | Guía de estilo (letra Inter y colores), cabecera con logo, menú y botones, y pie con la ola verde | Abrir http://127.0.0.1:8000/entrar/ y revisar la cabecera y el pie | OK | diseno_paso1_entrar.png, diseno_paso1_entrar_pie.png |
+
+Después del paso 1 subí los 6 commits a GitHub con `git status`, `git log --oneline` y `git push` (capturas: git_status_diseno_paso1.png, git_log_diseno_paso1.png y git_push_diseno_paso1.png).
