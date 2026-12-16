@@ -24,3 +24,11 @@ Las 6 pruebas automáticas comprueban:
 ### Errores encontrados
 
 - Al cargar el CSV, pandas leía el teléfono como número y lo guardaba como "600111222.0". Lo solucioné leyendo el CSV con `dtype=str`.
+
+## Diseño de la web (16/12/2026)
+
+Sigo el mockup y los ejemplos de `docs/diseno/`. Lo hago pantalla a pantalla, con un commit por paso.
+
+| Paso | Qué he cambiado | Cómo lo compruebo | Resultado | Captura |
+|---|---|---|---|---|
+| 1 | Guía de estilo (letra Inter y colores), cabecera con logo, menú y botones, y pie con la ola verde | Abrir http://127.0.0.1:8000/entrar/ y revisar la cabecera y el pie | OK | diseno_paso1_entrar.png, diseno_paso1_entrar_pie.png |
