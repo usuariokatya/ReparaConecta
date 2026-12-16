@@ -1,0 +1,78 @@
+%%{init: {"theme":"base","themeVariables":{"fontFamily":"Arial","primaryColor":"#FDF1E8","primaryBorderColor":"#007070","primaryTextColor":"#003B3B","lineColor":"#007070","tertiaryColor":"#FFFFFF"}}}%%
+erDiagram
+    USUARIO {
+        int id PK
+        varchar username "unico"
+        varchar email
+        varchar password "cifrada por Django"
+        varchar first_name
+        varchar last_name
+        datetime date_joined
+    }
+    GRUPO {
+        int id PK
+        varchar name "cliente o taller"
+    }
+    CLIENTE {
+        int id PK
+        int usuario_id FK "unico (1 a 1)"
+        varchar telefono
+        varchar ciudad
+        varchar codigo_postal
+    }
+    TALLER {
+        int id PK
+        int usuario_id FK "unico (1 a 1)"
+        varchar nombre_comercial
+        varchar direccion
+        varchar ciudad
+        varchar codigo_postal
+        varchar telefono
+        text descripcion
+        varchar horario
+    }
+    SOLICITUD {
+        int id PK
+        int cliente_id FK
+        int taller_id FK
+        varchar tipo_dispositivo "movil u ordenador"
+        varchar marca
+        varchar modelo
+        text descripcion_averia
+        varchar estado "pendiente, presupuestada, aceptada, en_reparacion, lista, entregada"
+        datetime fecha_creacion
+        datetime fecha_ultimo_cambio
+        date fecha_estimada_fin "para el tiempo que falta"
+    }
+    FOTO {
+        int id PK
+        int solicitud_id FK
+        image imagen
+        datetime fecha_subida
+    }
+    PRESUPUESTO {
+        int id PK
+        int solicitud_id FK
+        decimal importe
+        int plazo_dias
+        text detalle
+        varchar estado "pendiente, aceptado, rechazado"
+        datetime fecha_envio
+        datetime fecha_respuesta
+    }
+    CITA {
+        int id PK
+        int solicitud_id FK
+        datetime fecha_hora "sin solapes en el mismo taller"
+        varchar estado "solicitada, confirmada, cancelada"
+        text observaciones
+    }
+
+    USUARIO }o--o{ GRUPO : "pertenece a"
+    USUARIO ||--o| CLIENTE : "es"
+    USUARIO ||--o| TALLER : "es"
+    CLIENTE ||--o{ SOLICITUD : "pide"
+    TALLER ||--o{ SOLICITUD : "recibe"
+    SOLICITUD ||--o{ FOTO : "incluye"
+    SOLICITUD ||--o{ PRESUPUESTO : "tiene"
+    SOLICITUD ||--o{ CITA : "tiene"

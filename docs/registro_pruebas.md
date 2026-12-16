@@ -107,3 +107,12 @@ El commit del README en main lo hice yo desde la terminal de VS Code: `git check
 ## README de develop (16/12/2026)
 
 He actualizado el README técnico de develop con todo lo hecho hasta ahora: para qué es cada rama, las carpetas (también la app `paginas` y lo que hay en `docs`), los usuarios de prueba, las páginas de la web, cómo pasar las pruebas (32) y el avance del diseño (pasos 1 a 4 hechos) y de los incrementos.
+
+## Modelo de datos (16/12/2026)
+
+Hice el diagrama entidad-relación en Miro y lo he guardado en `docs/diseno/` (`diagrama_entidad_relacion.png`, `.svg` y `.mmd`). La explicación está en `docs/diseno/modelo_datos.md`.
+
+- 8 entidades, como en el anteproyecto: USUARIO y GRUPO (las de Django), CLIENTE, TALLER, SOLICITUD, FOTO, PRESUPUESTO y CITA.
+- Cada solicitud va a un solo taller, los datos del dispositivo van dentro de la solicitud y no hay valoraciones ni historial de estados.
+- El diagrama va en el informe (imagen `diagrama_entidad_relacion.png`).
+- Todavía no está pasado a modelos de Django: es el siguiente paso.
