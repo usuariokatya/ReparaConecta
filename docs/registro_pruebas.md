@@ -118,3 +118,7 @@ Hice el diagrama entidad-relación en Miro y lo he guardado en `docs/diseno/` (`
 - Todavía no está pasado a modelos de Django: es el siguiente paso.
 
 También he subido `docs/diseno/identidad_visual.png` (logo, paleta de colores y tipografía del anteproyecto), que es la referencia que sigo para el diseño de la web.
+
+## Nombre completo (16/12/2026)
+
+He puesto mi nombre completo, Katya Thais Vargas Piñera, en el pie de la web (`base.html`). En los README de main y develop lo cambié yo desde GitHub.
