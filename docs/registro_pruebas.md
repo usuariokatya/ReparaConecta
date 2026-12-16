@@ -54,3 +54,5 @@ Además, he cambiado lo que pasa cuando un usuario entra en un panel que no es e
 | E9 | Con un cliente, abrir /taller/ | Vuelve a su panel con el aviso de permiso | OK | |
 | E10 | Con un taller, abrir /cliente/ | Vuelve a su panel con el aviso de permiso | OK | |
 | E11 | Abrir una página que no existe | Error 404 | OK | |
+
+Subida a GitHub del Excel de control y del paso 2 del diseño (capturas: git_status_excel.png y git_push_excel.png).
