@@ -116,3 +116,5 @@ Hice el diagrama entidad-relación en Miro y lo he guardado en `docs/diseno/` (`
 - Cada solicitud va a un solo taller, los datos del dispositivo van dentro de la solicitud y no hay valoraciones ni historial de estados.
 - El diagrama va en el informe (imagen `diagrama_entidad_relacion.png`).
 - Todavía no está pasado a modelos de Django: es el siguiente paso.
+
+También he subido `docs/diseno/identidad_visual.png` (logo, paleta de colores y tipografía del anteproyecto), que es la referencia que sigo para el diseño de la web.

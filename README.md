@@ -23,7 +23,7 @@ el cliente pide la reparación, recibe el presupuesto, pide cita y ve el estado.
   - `registro_pruebas.md` → qué he probado cada día, resultado y capturas
   - `control_proyecto.xlsx` → tareas con fechas y commits, diario y lista de capturas (cuáles van al informe)
   - `capturas/` → todas las capturas del proyecto
-  - `diseno/` → mockup y ejemplos de diseño
+  - `diseno/` → identidad visual (logo, colores y letra del anteproyecto), mockup, ejemplos de diseño y modelo de datos
 
 ## Cómo arrancarlo
 
