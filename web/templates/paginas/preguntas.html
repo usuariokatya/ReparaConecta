@@ -1,0 +1,48 @@
+{% extends 'base.html' %}
+{% load static %}
+
+{% block titulo %}Preguntas frecuentes - ReparaConecta{% endblock %}
+
+{% block contenido %}
+<section class="dos-columnas">
+    <div>
+        <h1 class="titulo-pagina">Preguntas frecuentes</h1>
+        <p class="entradilla">Aquí tienes las dudas más habituales. Escribe una palabra para buscar.</p>
+
+        <div class="campo-icono">
+            <img src="{% static 'img/buscar.svg' %}" alt="">
+            <input type="search" id="buscador" placeholder="Buscar una pregunta..." oninput="buscarPregunta()">
+        </div>
+
+        <div class="acordeon">
+            {% for pregunta, respuesta in preguntas %}
+            <details class="pregunta" {% if forloop.first %}open{% endif %}>
+                <summary>{{ pregunta }}</summary>
+                <p>{{ respuesta }}</p>
+            </details>
+            {% endfor %}
+        </div>
+        <p id="sin-resultados" class="texto-aux" hidden>No hay ninguna pregunta con esa palabra.</p>
+    </div>
+
+    <div class="caja">
+        <h2>¿No encuentras tu respuesta?</h2>
+        <p class="texto-aux">Escríbenos y te contestamos lo antes posible.</p>
+        {% include 'paginas/_form_contacto.html' %}
+    </div>
+</section>
+
+<script>
+    // Oculta las preguntas que no tienen el texto que se escribe en el buscador
+    function buscarPregunta() {
+        const texto = document.getElementById('buscador').value.toLowerCase();
+        let visibles = 0;
+        document.querySelectorAll('.pregunta').forEach(function (pregunta) {
+            const coincide = pregunta.textContent.toLowerCase().includes(texto);
+            pregunta.hidden = !coincide;
+            if (coincide) visibles++;
+        });
+        document.getElementById('sin-resultados').hidden = visibles > 0;
+    }
+</script>
+{% endblock %}

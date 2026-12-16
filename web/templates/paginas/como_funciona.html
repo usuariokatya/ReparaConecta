@@ -1,0 +1,70 @@
+{% extends 'base.html' %}
+{% load static %}
+
+{% block titulo %}Cómo funciona - ReparaConecta{% endblock %}
+
+{% block contenido %}
+<section class="dos-columnas">
+    <div>
+        <h1 class="titulo-pagina">¿Cómo funciona <span class="verde">Repara</span><span class="naranja">Conecta</span>?</h1>
+        <p class="entradilla">Pide presupuesto a varios talleres, compara y sigue tu reparación sin moverte de casa.</p>
+
+        <ol class="pasos-lista">
+            <li>
+                <span class="numero">1</span>
+                <img src="{% static 'img/inicio/paso1.png' %}" alt="">
+                <div>
+                    <h3>Solicita tu presupuesto</h3>
+                    <p>Dinos qué dispositivo tienes, qué le pasa y añade alguna foto de la avería.</p>
+                </div>
+            </li>
+            <li>
+                <span class="numero">2</span>
+                <img src="{% static 'img/inicio/paso2.png' %}" alt="">
+                <div>
+                    <h3>Compara talleres</h3>
+                    <p>Los talleres cercanos te mandan su precio y el tiempo que tardan. Tú eliges el que más te convenga.</p>
+                </div>
+            </li>
+            <li>
+                <span class="numero">3</span>
+                <img src="{% static 'img/inicio/paso3.png' %}" alt="">
+                <div>
+                    <h3>Sigue tu reparación</h3>
+                    <p>Pide cita y mira en qué estado está tu dispositivo: pendiente, en proceso o finalizada.</p>
+                </div>
+            </li>
+        </ol>
+    </div>
+
+    <div>
+        {% include 'paginas/_dibujo.html' %}
+    </div>
+</section>
+
+<h2 class="titulo-rayas">¿Para quién es?</h2>
+<section class="tarjetas-dos">
+    <div class="caja">
+        <h3>Si eres cliente</h3>
+        <ul class="lista-check">
+            <li>Pedir presupuesto es gratis.</li>
+            <li>Ves el precio y el tiempo antes de decidir.</li>
+            <li>Pides cita sin llamar por teléfono.</li>
+            <li>Sabes en todo momento cómo va tu reparación.</li>
+        </ul>
+        <a class="boton" href="{% url 'registro_cliente' %}">Crear cuenta de cliente</a>
+    </div>
+    <div class="caja">
+        <h3>Si tienes un taller</h3>
+        <ul class="lista-check">
+            <li>Recibes solicitudes de clientes cercanos.</li>
+            <li>Mandas tus presupuestos desde la web.</li>
+            <li>Organizas tus citas sin que se solapen.</li>
+            <li>Gestionas las reparaciones también desde la app de escritorio.</li>
+        </ul>
+        <a class="boton-secundario" href="{% url 'registro_taller' %}">Registrar mi taller</a>
+    </div>
+</section>
+
+<p class="centrado aviso-dudas">¿Te queda alguna duda? Mira las <a href="{% url 'preguntas' %}">preguntas frecuentes</a> o <a href="{% url 'contacto' %}">escríbenos</a>.</p>
+{% endblock %}

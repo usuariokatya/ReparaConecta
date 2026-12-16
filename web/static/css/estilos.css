@@ -442,3 +442,90 @@ form button[type=submit] { width: 100%; margin-top: 8px; }
     .pestana { font-size: 15px; padding: 12px 8px; gap: 6px; white-space: nowrap; }
     .pestana-contenido { padding: 20px 16px; }
 }
+
+/* ---------- Cómo funciona, preguntas y contacto (paso 4) ---------- */
+.dos-columnas {
+    display: grid;
+    grid-template-columns: 1.1fr 1fr;
+    gap: 48px;
+    align-items: start;
+    margin-bottom: 48px;
+}
+.titulo-pagina { font-size: clamp(32px, 3.4vw, 48px); line-height: 1.1; margin: 0 0 12px; }
+.titulo-pagina .verde { color: var(--verde); }
+.titulo-pagina .naranja { color: var(--naranja); }
+.entradilla { font-size: 18px; margin: 0 0 24px; }
+.verde { color: var(--verde); }
+.naranja { color: var(--naranja); }
+
+.pasos-lista { list-style: none; padding: 0; margin: 0; }
+.pasos-lista li { display: flex; align-items: center; gap: 16px; margin-bottom: 20px; }
+.pasos-lista .numero {
+    flex-shrink: 0;
+    width: 36px;
+    height: 36px;
+    border-radius: 50%;
+    background: var(--verde);
+    color: white;
+    font-weight: 700;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+}
+.pasos-lista img { width: 90px; flex-shrink: 0; }
+.pasos-lista h3 { margin: 0 0 4px; color: var(--texto); }
+.pasos-lista p { margin: 0; }
+
+.tarjetas-dos { display: grid; grid-template-columns: 1fr 1fr; gap: 24px; }
+.tarjetas-dos h3 { margin-top: 0; font-size: 22px; }
+.lista-check { list-style: none; padding: 0; margin: 0 0 20px; }
+.lista-check li { padding-left: 28px; margin-bottom: 8px; position: relative; }
+.lista-check li::before { content: "✓"; position: absolute; left: 0; color: var(--verde); font-weight: 700; }
+.aviso-dudas { margin: 32px 0 0; font-size: 17px; }
+
+/* acordeón de preguntas (con details/summary, sin librerías) */
+.acordeon { display: flex; flex-direction: column; gap: 10px; }
+.pregunta { background: white; border: 1.5px solid var(--borde); border-radius: 12px; padding: 0 18px; }
+.pregunta[open] { border-color: var(--verde); }
+.pregunta summary {
+    cursor: pointer;
+    list-style: none;
+    padding: 16px 0;
+    font-weight: 600;
+    display: flex;
+    justify-content: space-between;
+    gap: 12px;
+}
+.pregunta summary::-webkit-details-marker { display: none; }
+.pregunta summary::after { content: "+"; color: var(--verde); font-size: 22px; line-height: 1; }
+.pregunta[open] summary::after { content: "−"; }
+.pregunta p { margin: 0 0 16px; color: var(--texto-aux); }
+
+.datos-contacto { list-style: none; padding: 0; margin: 0 0 24px; }
+.datos-contacto li {
+    display: flex;
+    align-items: center;
+    gap: 14px;
+    background: white;
+    border-radius: 12px;
+    padding: 14px 18px;
+    margin-bottom: 10px;
+    font-size: 17px;
+}
+.datos-contacto img { width: 26px; padding: 6px; box-sizing: content-box; background: var(--extra); border-radius: 50%; }
+
+@media (max-width: 860px) {
+    .dos-columnas, .tarjetas-dos { grid-template-columns: 1fr; gap: 24px; }
+    .pasos-lista img { width: 64px; }
+}
+
+/* el buscador no está dentro de un form, así que le pongo el mismo estilo a mano */
+#buscador {
+    width: 100%;
+    border: 1.5px solid var(--borde);
+    border-radius: 10px;
+    font-family: inherit;
+    font-size: 15px;
+    background: white;
+}
+#buscador:focus { outline: none; border-color: var(--verde); }

@@ -21,15 +21,15 @@
             <span></span><span></span><span></span>
         </button>
 
-        <!-- TODO: los enlaces de Talleres, Cómo funciona, Preguntas y Contacto se activan en los siguientes pasos -->
+        <!-- TODO: el enlace de Talleres se activa en el incremento 2 -->
         <nav class="menu">
             {% with pagina=request.resolver_match.url_name %}
             <a href="{% url 'inicio' %}" {% if pagina == 'inicio' %}class="activo"{% endif %}>Inicio</a>
-            {% endwith %}
             <a href="#">Talleres</a>
-            <a href="#">Cómo funciona</a>
-            <a href="#">Preguntas frecuentes</a>
-            <a href="#">Contacto</a>
+            <a href="{% url 'como_funciona' %}" {% if pagina == 'como_funciona' %}class="activo"{% endif %}>Cómo funciona</a>
+            <a href="{% url 'preguntas' %}" {% if pagina == 'preguntas' %}class="activo"{% endif %}>Preguntas frecuentes</a>
+            <a href="{% url 'contacto' %}" {% if pagina == 'contacto' %}class="activo"{% endif %}>Contacto</a>
+            {% endwith %}
         </nav>
 
         <div class="cuenta">

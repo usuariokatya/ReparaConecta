@@ -34,6 +34,7 @@ Sigo el mockup y los ejemplos de `docs/diseno/`. Lo hago pantalla a pantalla, co
 | 1 | Guía de estilo (letra Inter y colores), cabecera con logo, menú y botones, y pie con la ola verde | Abrir http://127.0.0.1:8000/entrar/ y revisar la cabecera y el pie | OK | diseno_paso1_entrar.png, diseno_paso1_entrar_pie.png |
 | 2 | Página de inicio: portada con la imagen de los dispositivos, ventajas y "¿Cómo funciona?". Después la hice más ancha (máximo 1400 px), recorté bien la imagen para que no se corte el portátil y añadí el menú de hamburguesa para el móvil | Abrir http://127.0.0.1:8000/ sin sesión, en pantalla grande y estrecha | OK | diseno_paso2_inicio_antes.png |
 | 3 | Iniciar sesión y registrarse con pestañas: bienvenida con dibujo a la izquierda (recortado del ejemplo, con las pantallas en blanco y nuestro icono encima) y formulario a la derecha. Se puede entrar con el correo o con el usuario, hay botón para ver la contraseña y "Recordar mi cuenta". Al registrarse se elige "Soy cliente" o "Tengo un taller" y no deja repetir correo | Abrir http://127.0.0.1:8000/entrar/ y /registro/cliente/, entrar con lucia@ejemplo.com, probar una contraseña mal y verlo en el móvil. 6 pruebas automáticas nuevas (`AccesoTest`), 26 en total y pasan todas | OK (16/12/2026) | diseno_paso3_iniciar_sesion.png, diseno_paso3_registro_cliente.png (capturas del 16/12/2026) |
+| 4 | Páginas "Cómo funciona" (los 3 pasos con el dibujo y para quién es), "Preguntas frecuentes" (buscador y acordeón con 6 preguntas, y formulario de contacto al lado) y "Contacto" (datos de ejemplo y formulario). Los mensajes se guardan en la base de datos y se leen en el admin. El menú ya enlaza a las tres y marca en la que estás | Abrir /como-funciona/, /preguntas-frecuentes/ y /contacto/, buscar "garantía", enviar un mensaje y verlo en /admin/. 6 pruebas automáticas nuevas (`PaginasTest`), 32 en total y pasan todas | OK (16/12/2026) | |
 
 Después del paso 1 subí los 6 commits a GitHub con `git status`, `git log --oneline` y `git push` (capturas: git_status_diseno_paso1.png, git_log_diseno_paso1.png y git_push_diseno_paso1.png).
 
@@ -74,3 +75,10 @@ Segunda subida de las pruebas de error a GitHub (captura: git_push_pruebas_error
 - Para entrar con el correo he hecho `usuarios/backends.py`: si lo que se escribe tiene una @ busca la cuenta por el correo. Por eso al registrarse ya no se puede repetir un correo ("Ya hay una cuenta con este correo.").
 - "Recordar mi cuenta": si no se marca, la sesión se borra al cerrar el navegador (`set_expiry(0)`). Si se marca, dura lo normal de Django (2 semanas).
 - No he puesto los botones de Google y Microsoft del ejemplo ni "¿Olvidaste tu contraseña?", porque necesitan servicios de fuera o enviar correos.
+
+### Paso 4 del diseño (16/12/2026)
+
+- He creado una app nueva, `paginas`, para las páginas de información y el contacto. Así `usuarios` solo tiene lo de las cuentas.
+- Los mensajes de contacto se guardan en el modelo `MensajeContacto` (nombre, correo, mensaje, fecha y si está leído). No se envía ningún correo de verdad.
+- Las preguntas están en una lista de Python (`paginas/preguntas.py`) y el acordeón usa `<details>` de HTML, sin librerías. El buscador es un poco de JavaScript que oculta las preguntas que no tienen la palabra.
+- Los datos de contacto (correo, teléfono y dirección) son de ejemplo.

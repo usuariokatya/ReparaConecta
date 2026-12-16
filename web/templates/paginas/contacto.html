@@ -1,0 +1,28 @@
+{% extends 'base.html' %}
+{% load static %}
+
+{% block titulo %}Contacto - ReparaConecta{% endblock %}
+
+{% block contenido %}
+<section class="dos-columnas">
+    <div>
+        <h1 class="titulo-pagina">Contacta con nosotros</h1>
+        <p class="entradilla">¿Tienes alguna duda? Escríbenos y te ayudaremos.</p>
+
+        {# Datos de ejemplo: el proyecto no tiene oficina ni teléfono de verdad #}
+        <ul class="datos-contacto">
+            <li><img src="{% static 'img/correo.svg' %}" alt=""> info@reparaconecta.es</li>
+            <li><img src="{% static 'img/telefono.svg' %}" alt=""> +34 900 123 456</li>
+            <li><img src="{% static 'img/ubicacion.svg' %}" alt=""> Calle Mayor, 123 · Madrid</li>
+            <li><img src="{% static 'img/reloj.svg' %}" alt=""> Lunes a viernes, de 9:00 a 18:00</li>
+        </ul>
+
+        <p class="texto-aux">Antes de escribir, mira si tu duda está en las <a href="{% url 'preguntas' %}">preguntas frecuentes</a>.</p>
+    </div>
+
+    <div class="caja">
+        <h2>Envíanos un mensaje</h2>
+        {% include 'paginas/_form_contacto.html' %}
+    </div>
+</section>
+{% endblock %}

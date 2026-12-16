@@ -11,11 +11,7 @@ con el dibujo y a la derecha las pestañas con el formulario.
     <div class="acceso-bienvenida">
         <h1>Bienvenido a<br><span class="verde">Repara</span><span class="naranja">Conecta</span></h1>
         <p>Antes de decidir, conoce cuánto cuesta y cuánto tiempo tomará.</p>
-        <div class="acceso-dibujo">
-            <img src="{% static 'img/acceso.png' %}" alt="Portátil y móvil con el logo de ReparaConecta">
-            <img class="logo-portatil" src="{% static 'img/icono.svg' %}" alt="">
-            <img class="logo-movil" src="{% static 'img/icono.svg' %}" alt="">
-        </div>
+        {% include 'paginas/_dibujo.html' %}
     </div>
 
     <div class="acceso-formulario">
