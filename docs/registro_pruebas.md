@@ -10,7 +10,7 @@ Las capturas están en `docs/capturas/`.
 | 1.1 | Pruebas automáticas de la app usuarios (`python web/manage.py test usuarios`) | Las 6 pruebas pasan | OK, 6 pruebas en 3,5 s | inc1_tests_y_servidor.png |
 | 1.2 | Arrancar el servidor (`python web/manage.py runserver`) | Arranca sin errores en http://127.0.0.1:8000 | OK, "System check identified no issues" | inc1_tests_y_servidor.png |
 | 1.3 | Cargar los usuarios de prueba del CSV con pandas | Se crean 3 clientes y 2 talleres; si ya existen no se repiten | OK | |
-| 1.4 | Entrar con un cliente (lucia) | Va a "Mis reparaciones" | | |
+| 1.4 | Entrar con los 3 clientes de prueba (lucia, marcos y ana) | Cada uno va a "Mis reparaciones" y sale su nombre en la cabecera ("Hola, Lucía", "Hola, Marcos", "Hola, Ana") | OK | inc1_login_lucia.png, inc1_panel_lucia.png, inc1_login_marcos.png, inc1_panel_marcos.png, inc1_login_ana.png, inc1_panel_ana.png |
 | 1.5 | Entrar con un taller (tallerpixel) | Va al panel del taller con sus datos | | |
 | 1.6 | Con un cliente, abrir /taller/ a mano | No le deja entrar | | |
 | 1.7 | Subir las ramas main y develop al repositorio de GitHub (`git push -u origin main` y `git push -u origin develop`) | Las dos ramas aparecen en https://github.com/usuariokatya/ReparaConecta | OK | inc1_push_main.png, inc1_push_develop.png |
@@ -56,3 +56,5 @@ Además, he cambiado lo que pasa cuando un usuario entra en un panel que no es e
 | E11 | Abrir una página que no existe | Error 404 | OK | |
 
 Subida a GitHub del Excel de control y del paso 2 del diseño (capturas: git_status_excel.png y git_push_excel.png).
+
+Segunda subida de las pruebas de error a GitHub (captura: git_push_pruebas_error.png).
