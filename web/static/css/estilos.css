@@ -58,7 +58,25 @@ a { color: var(--verde); font-weight: 600; }
     gap: calc(var(--esp) * 4);
 }
 
-.logo img { height: 46px; display: block; }
+.logo img { height: 50px; display: block; }
+
+/* botón de tres rayas (solo se ve en el móvil) */
+.boton-menu {
+    display: none;
+    background: none;
+    border: none;
+    padding: 6px;
+    margin-left: auto;
+}
+.boton-menu span {
+    display: block;
+    width: 26px;
+    height: 3px;
+    margin: 5px 0;
+    background: var(--verde);
+    border-radius: 2px;
+}
+.boton-menu:hover { background: none; }
 
 .menu { display: flex; align-items: center; gap: var(--esp); flex: 1; justify-content: center; }
 .menu a {
@@ -87,9 +105,9 @@ a { color: var(--verde); font-weight: 600; }
 /* ---------- Contenido ---------- */
 main {
     width: 100%;
-    max-width: 1100px;
+    max-width: 1400px;
     margin: 0 auto;
-    padding: calc(var(--esp) * 5) calc(var(--esp) * 2);
+    padding: calc(var(--esp) * 5) calc(var(--esp) * 5);
     flex: 1;
 }
 
@@ -200,13 +218,13 @@ form button[type=submit] { width: 100%; margin-top: 8px; }
     gap: calc(var(--esp) * 3);
 }
 .inicio-portada h1 {
-    font-size: 64px;
+    font-size: clamp(44px, 5.5vw, 84px);
     line-height: 1.05;
     letter-spacing: -1px;
     margin-bottom: calc(var(--esp) * 2);
 }
 .inicio-portada h1 span { color: var(--naranja); }
-.inicio-portada p { font-size: 22px; margin: 0 0 calc(var(--esp) * 3); }
+.inicio-portada p { font-size: clamp(18px, 1.7vw, 26px); margin: 0 0 calc(var(--esp) * 3); }
 .inicio-portada img { width: 100%; display: block; }
 
 .boton-grande { padding: 14px 32px; font-size: 20px; border-radius: 999px; white-space: nowrap; }
@@ -230,7 +248,8 @@ form button[type=submit] { width: 100%; margin-top: 8px; }
     padding: 0 12px;
 }
 .ventaja + .ventaja { border-left: 1px solid #b9d6d3; }
-.ventaja img { width: 44px; height: 44px; }
+.ventaja img { width: 44px; height: 44px; flex-shrink: 0; }
+.ventaja span { max-width: 160px; }
 
 /* título con rayas a los lados */
 .titulo-rayas {
@@ -267,18 +286,47 @@ form button[type=submit] { width: 100%; margin-top: 8px; }
     padding: 4px 0 14px;
 }
 
+/* ---------- Tablet ---------- */
+@media (max-width: 1100px) {
+    .cabecera { padding: 12px 24px; gap: 16px; }
+    .menu a { padding: 8px 10px; font-size: 14px; }
+    main { padding: 32px 24px; }
+    .ventaja { font-size: 14px; }
+    .ventaja img { width: 36px; height: 36px; }
+    .paso img { width: 100px; }
+}
+
 /* ---------- Móvil ---------- */
-@media (max-width: 800px) {
-    .cabecera { flex-wrap: wrap; padding: 12px 16px; gap: 12px; }
-    .menu { order: 3; width: 100%; overflow-x: auto; gap: 16px; }
-    .cuenta { margin-left: auto; }
+@media (max-width: 860px) {
+    .cabecera { flex-wrap: wrap; padding: 12px 16px; }
+    .logo img { height: 42px; }
+    .boton-menu { display: block; }
+
+    /* el menú y los botones se esconden hasta pulsar las tres rayas */
+    .menu, .cuenta { display: none; width: 100%; }
+    .cabecera.abierta .menu,
+    .cabecera.abierta .cuenta {
+        display: flex;
+        flex-direction: column;
+        align-items: stretch;
+    }
+    .menu { order: 3; flex: 0 0 100%; }
+    .cuenta { order: 4; flex: 0 0 100%; }
+    .cabecera.abierta .menu a { text-align: left; }
+    .cuenta { border-left: none; padding: 8px 0 0; border-top: 1px solid #c9dedc; }
+    .cuenta .boton, .cuenta .boton-secundario { justify-content: center; }
+    .cuenta form button[type=submit] { width: 100%; }
+
+    main { padding: 24px 16px; }
     h1 { font-size: 32px; }
     h2 { font-size: 24px; }
-    .cuenta { border-left: none; padding-left: 0; }
-    .menu { justify-content: flex-start; }
+
     .inicio-portada, .pasos { grid-template-columns: 1fr; }
-    .inicio-portada h1 { font-size: 44px; }
-    .ventajas { grid-template-columns: 1fr 1fr; row-gap: 16px; }
+    .inicio-portada { text-align: left; }
+    .ventajas { grid-template-columns: repeat(2, minmax(0, 1fr)); row-gap: 16px; padding: 16px 8px; }
+    .ventaja { font-size: 14px; gap: 8px; }
+    .ventaja { justify-content: flex-start; }
     .ventaja + .ventaja { border-left: none; }
-    .titulo-rayas { font-size: 28px; }
+    .titulo-rayas { font-size: 28px; gap: 12px; }
+    .paso img { width: 90px; }
 }

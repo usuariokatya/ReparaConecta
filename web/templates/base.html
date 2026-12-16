@@ -15,6 +15,12 @@
     <header class="cabecera">
         <a class="logo" href="{% url 'inicio' %}"><img src="{% static 'img/logo.svg' %}" alt="ReparaConecta"></a>
 
+        <!-- en el móvil el menú se abre con este botón -->
+        <button class="boton-menu" type="button" aria-label="Abrir menú"
+                onclick="this.parentElement.classList.toggle('abierta')">
+            <span></span><span></span><span></span>
+        </button>
+
         <!-- TODO: los enlaces de Talleres, Cómo funciona, Preguntas y Contacto se activan en los siguientes pasos -->
         <nav class="menu">
             {% with pagina=request.resolver_match.url_name %}
