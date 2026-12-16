@@ -43,8 +43,11 @@ def registro_taller(request):
     return render(request, 'usuarios/registro.html', {'form': form, 'tipo': 'taller'})
 
 
-@login_required
 def inicio(request):
+    # Si no ha iniciado sesión ve la página de inicio (portada)
+    if not request.user.is_authenticated:
+        return render(request, 'usuarios/inicio.html')
+
     # Cada usuario va a su panel según el grupo que tenga
     if es_taller(request.user):
         return redirect('panel_taller')

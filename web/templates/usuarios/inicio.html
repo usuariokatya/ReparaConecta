@@ -1,0 +1,66 @@
+{% extends 'base.html' %}
+{% load static %}
+
+{% block titulo %}ReparaConecta - Tu dispositivo, reparado{% endblock %}
+
+{% block contenido %}
+<!-- Portada -->
+<section class="inicio-portada">
+    <div>
+        <h1>Tu dispositivo,<br><span>reparado.</span></h1>
+        <p>Antes de decidir, conoce cuánto cuesta y cuánto tiempo tomará.</p>
+        <a class="boton boton-grande" href="{% url 'registro_cliente' %}">
+            <img class="icono-calendario" src="{% static 'img/calendario.svg' %}" alt=""> Pedir cita &rsaquo;
+        </a>
+    </div>
+    <img src="{% static 'img/inicio/dispositivos.png' %}" alt="Portátil, móvil, tablet y mando">
+</section>
+
+<!-- Ventajas -->
+<section class="ventajas">
+    <div class="ventaja">
+        <img src="{% static 'img/inicio/ventaja_presupuesto.png' %}" alt="">
+        <span>Presupuestos<br>transparentes</span>
+    </div>
+    <div class="ventaja">
+        <img src="{% static 'img/inicio/ventaja_talleres.png' %}" alt="">
+        <span>Talleres cercanos<br>a ti</span>
+    </div>
+    <div class="ventaja">
+        <img src="{% static 'img/inicio/ventaja_seguimiento.png' %}" alt="">
+        <span>Seguimiento en<br>tiempo real</span>
+    </div>
+    <div class="ventaja">
+        <img src="{% static 'img/inicio/ventaja_opiniones.png' %}" alt="">
+        <span>Opiniones verificadas</span>
+    </div>
+</section>
+
+<!-- Cómo funciona -->
+<section>
+    <h2 class="titulo-rayas">¿Cómo funciona?</h2>
+    <div class="pasos">
+        <div class="paso">
+            <img src="{% static 'img/inicio/paso1.png' %}" alt="Paso 1">
+            <div>
+                <h3>Solicita tu presupuesto</h3>
+                <p>Indica qué dispositivo necesitas reparar y el tipo de avería.</p>
+            </div>
+        </div>
+        <div class="paso">
+            <img src="{% static 'img/inicio/paso2.png' %}" alt="Paso 2">
+            <div>
+                <h3>Compara talleres</h3>
+                <p>Recibe presupuestos de talleres cercanos y elige el que prefieras.</p>
+            </div>
+        </div>
+        <div class="paso">
+            <img src="{% static 'img/inicio/paso3.png' %}" alt="Paso 3">
+            <div>
+                <h3>Sigue tu reparación</h3>
+                <p>Consulta el estado en tiempo real y recoge tu dispositivo.</p>
+            </div>
+        </div>
+    </div>
+</section>
+{% endblock %}

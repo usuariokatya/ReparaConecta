@@ -53,3 +53,12 @@ class RolesTest(TestCase):
         usuario = User.objects.get(username='nuevo')
         self.assertTrue(usuario.groups.filter(name='taller').exists())
         self.assertEqual(usuario.taller.nombre, 'Taller Nuevo')
+
+
+class InicioTest(TestCase):
+
+    def test_portada_sin_login(self):
+        respuesta = self.client.get(reverse('inicio'))
+        self.assertEqual(respuesta.status_code, 200)
+        self.assertContains(respuesta, 'Tu dispositivo')
+        self.assertContains(respuesta, '¿Cómo funciona?')

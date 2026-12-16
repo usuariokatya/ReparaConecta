@@ -17,7 +17,9 @@
 
         <!-- TODO: los enlaces de Talleres, Cómo funciona, Preguntas y Contacto se activan en los siguientes pasos -->
         <nav class="menu">
-            <a href="{% url 'inicio' %}">Inicio</a>
+            {% with pagina=request.resolver_match.url_name %}
+            <a href="{% url 'inicio' %}" {% if pagina == 'inicio' %}class="activo"{% endif %}>Inicio</a>
+            {% endwith %}
             <a href="#">Talleres</a>
             <a href="#">Cómo funciona</a>
             <a href="#">Preguntas frecuentes</a>

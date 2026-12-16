@@ -50,21 +50,37 @@ a { color: var(--verde); font-weight: 600; }
 
 /* ---------- Cabecera ---------- */
 .cabecera {
-    background: white;
+    background: var(--crema);
+    border-bottom: 1px solid rgba(0, 112, 112, 0.35);
     padding: calc(var(--esp) * 1.5) calc(var(--esp) * 4);
     display: flex;
     align-items: center;
     gap: calc(var(--esp) * 4);
-    box-shadow: 0 2px 8px rgba(0, 0, 0, 0.05);
 }
 
 .logo img { height: 46px; display: block; }
 
-.menu { display: flex; gap: calc(var(--esp) * 3); flex: 1; }
-.menu a { color: var(--texto); text-decoration: none; font-size: 15px; font-weight: 500; }
+.menu { display: flex; align-items: center; gap: var(--esp); flex: 1; justify-content: center; }
+.menu a {
+    color: var(--texto);
+    text-decoration: none;
+    font-size: 15px;
+    font-weight: 500;
+    padding: 8px 16px;
+    border-radius: 999px;
+}
 .menu a:hover { color: var(--verde); }
+/* la página en la que estás sale marcada en verde */
+.menu a.activo { background: var(--verde); color: white; font-weight: 700; }
 
-.cuenta { display: flex; align-items: center; gap: var(--esp); }
+/* raya vertical que separa el menú de los botones */
+.cuenta {
+    display: flex;
+    align-items: center;
+    gap: var(--esp);
+    border-left: 1px solid rgba(0, 112, 112, 0.35);
+    padding-left: calc(var(--esp) * 3);
+}
 .cuenta form { margin: 0; }
 .saludo { font-size: 15px; margin-right: var(--esp); }
 
@@ -176,6 +192,70 @@ form button[type=submit] { width: 100%; margin-top: 8px; }
 .vacio { color: var(--texto-aux); font-style: italic; }
 .centrado { text-align: center; }
 
+/* ---------- Página de inicio ---------- */
+.inicio-portada {
+    display: grid;
+    grid-template-columns: 1fr 1.1fr;
+    align-items: center;
+    gap: calc(var(--esp) * 3);
+}
+.inicio-portada h1 {
+    font-size: 64px;
+    line-height: 1.05;
+    letter-spacing: -1px;
+    margin-bottom: calc(var(--esp) * 2);
+}
+.inicio-portada h1 span { color: var(--naranja); }
+.inicio-portada p { font-size: 22px; margin: 0 0 calc(var(--esp) * 3); }
+.inicio-portada img { width: 100%; display: block; }
+
+.boton-grande { padding: 14px 32px; font-size: 20px; border-radius: 999px; white-space: nowrap; }
+.icono-calendario { width: 22px; height: 22px; }
+
+/* franja con las 4 ventajas */
+.ventajas {
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    border: 1.5px solid var(--verde);
+    border-radius: var(--radio);
+    padding: calc(var(--esp) * 2) 0;
+    margin: calc(var(--esp) * 3) 0 calc(var(--esp) * 5);
+}
+.ventaja {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 12px;
+    font-size: 16px;
+    padding: 0 12px;
+}
+.ventaja + .ventaja { border-left: 1px solid #b9d6d3; }
+.ventaja img { width: 44px; height: 44px; }
+
+/* título con rayas a los lados */
+.titulo-rayas {
+    display: flex;
+    align-items: center;
+    gap: calc(var(--esp) * 3);
+    font-size: 40px;
+}
+.titulo-rayas::before, .titulo-rayas::after {
+    content: "";
+    flex: 1;
+    border-top: 1.5px solid #8fbfbb;
+}
+
+.pasos {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: calc(var(--esp) * 3);
+    margin-top: calc(var(--esp) * 3);
+}
+.paso { display: flex; align-items: center; gap: 16px; }
+.paso img { width: 130px; flex-shrink: 0; }
+.paso h3 { color: var(--texto); font-size: 20px; margin-bottom: 4px; }
+.paso p { margin: 0; color: var(--texto); }
+
 /* ---------- Pie con ola ---------- */
 .pie { margin-top: auto; }
 .pie svg { display: block; width: 100%; height: 60px; }
@@ -194,4 +274,11 @@ form button[type=submit] { width: 100%; margin-top: 8px; }
     .cuenta { margin-left: auto; }
     h1 { font-size: 32px; }
     h2 { font-size: 24px; }
+    .cuenta { border-left: none; padding-left: 0; }
+    .menu { justify-content: flex-start; }
+    .inicio-portada, .pasos { grid-template-columns: 1fr; }
+    .inicio-portada h1 { font-size: 44px; }
+    .ventajas { grid-template-columns: 1fr 1fr; row-gap: 16px; }
+    .ventaja + .ventaja { border-left: none; }
+    .titulo-rayas { font-size: 28px; }
 }
