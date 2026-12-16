@@ -1,10 +1,17 @@
 {% extends 'base.html' %}
+{% load static %}
 
 {% block contenido %}
+<div class="caja portada">
+    <img src="{% static 'img/icono.svg' %}" alt="">
+    <h1>Tu dispositivo, reparado.</h1>
+    <p>¡Pide cita hoy!</p>
+    <!-- TODO incremento 2: el botón llevará al formulario de nueva solicitud -->
+    <a class="boton" href="#">Pedir reparación</a>
+</div>
+
 <div class="caja">
     <h2>Mis reparaciones</h2>
-    <p>Hola {{ user.first_name|default:user.username }}, aquí verás tus solicitudes de reparación.</p>
-    <!-- TODO incremento 2: listado de solicitudes y botón para pedir una nueva -->
-    <p><em>Todavía no tienes ninguna solicitud.</em></p>
+    <p class="vacio">Todavía no tienes ninguna solicitud.</p>
 </div>
 {% endblock %}

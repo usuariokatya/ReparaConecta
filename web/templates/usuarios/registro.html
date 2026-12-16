@@ -3,11 +3,13 @@
 {% block titulo %}Registro - ReparaConecta{% endblock %}
 
 {% block contenido %}
-<div class="caja">
+<div class="caja caja-estrecha">
     {% if tipo == 'taller' %}
         <h2>Registrar mi taller</h2>
+        <p>Recibe solicitudes de reparación y organiza tus citas en un solo sitio.</p>
     {% else %}
         <h2>Crear cuenta de cliente</h2>
+        <p>Es gratis. Pide presupuesto y sigue tu reparación desde aquí.</p>
     {% endif %}
 
     <form method="post">
@@ -16,10 +18,13 @@
         <button type="submit">Crear cuenta</button>
     </form>
 
-    {% if tipo == 'taller' %}
-        <p><a href="{% url 'registro_cliente' %}">Quiero registrarme como cliente</a></p>
-    {% else %}
-        <p><a href="{% url 'registro_taller' %}">Tengo un taller</a></p>
-    {% endif %}
+    <p class="centrado">
+        {% if tipo == 'taller' %}
+            <a href="{% url 'registro_cliente' %}">Quiero registrarme como cliente</a>
+        {% else %}
+            <a href="{% url 'registro_taller' %}">Tengo un taller</a>
+        {% endif %}
+        · <a href="{% url 'login' %}">Ya tengo cuenta</a>
+    </p>
 </div>
 {% endblock %}

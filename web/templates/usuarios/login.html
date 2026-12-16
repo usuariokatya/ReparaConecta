@@ -1,18 +1,25 @@
 {% extends 'base.html' %}
+{% load static %}
 
 {% block titulo %}Entrar - ReparaConecta{% endblock %}
 
 {% block contenido %}
-<div class="caja">
+<div class="portada">
+    <img class="logo-grande" src="{% static 'img/logo_vertical.svg' %}" alt="ReparaConecta">
+    <h1>Tu dispositivo, reparado.</h1>
+</div>
+<p class="eslogan">Antes de decidir, conoce cuánto cuesta y cuánto tiempo tomará.</p>
+
+<div class="caja caja-estrecha">
     <h2>Iniciar sesión</h2>
     <form method="post">
         {% csrf_token %}
         {{ form.as_p }}
         <button type="submit">Entrar</button>
     </form>
-    <p>¿No tienes cuenta?
-        <a href="{% url 'registro_cliente' %}">Soy cliente</a> |
-        <a href="{% url 'registro_taller' %}">Soy un taller</a>
+    <p class="centrado">¿No tienes cuenta?<br>
+        <a href="{% url 'registro_cliente' %}">Soy cliente</a> ·
+        <a href="{% url 'registro_taller' %}">Tengo un taller</a>
     </p>
 </div>
 {% endblock %}

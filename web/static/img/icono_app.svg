@@ -1,0 +1,22 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 100 100">
+<!-- Icono de la app: cuadrado verde con la llave en blanco (favicon) -->
+  <defs>
+    <!-- hueco de la boca de la llave -->
+    <mask id="boca">
+      <rect x="0" y="-10" width="100" height="110" fill="white"/>
+      <rect x="42" y="-10" width="16" height="28" rx="2" fill="black"/>
+    </mask>
+  </defs>
+  <rect width="100" height="100" rx="22" fill="#007070"/>
+  <g transform="translate(14 14) scale(0.72)">
+  <!-- llave inglesa (reparar) -->
+  <g transform="rotate(45 50 50) translate(0 -8)" fill="white">
+    <circle cx="50" cy="22" r="21" mask="url(#boca)"/>
+    <rect x="42" y="30" width="16" height="66" rx="8"/>
+  </g>
+  <!-- conector (conectar) -->
+  <line x1="62" y1="86" x2="88" y2="62" stroke="#FF8C00" stroke-width="7" stroke-linecap="round"/>
+  <circle cx="62" cy="86" r="8" fill="#FF8C00"/>
+  <circle cx="88" cy="62" r="10" fill="#FF8C00"/>
+  </g>
+</svg>

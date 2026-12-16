@@ -5,7 +5,10 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>{% block titulo %}ReparaConecta{% endblock %}</title>
-    <link rel="icon" href="{% static 'img/icono.svg' %}" type="image/svg+xml">
+    <link rel="icon" href="{% static 'img/icono_app.svg' %}" type="image/svg+xml">
+    <!-- Tipografía redondeada parecida a la del plan de empresa -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link href="https://fonts.googleapis.com/css2?family=Nunito:wght@400;700;800&display=swap" rel="stylesheet">
     <link rel="stylesheet" href="{% static 'css/estilos.css' %}">
 </head>
 <body>
@@ -13,14 +16,14 @@
         <a class="logo" href="{% url 'inicio' %}"><img src="{% static 'img/logo.svg' %}" alt="ReparaConecta"></a>
         <nav>
             {% if user.is_authenticated %}
-                Hola, {{ user.username }}
-                <form action="{% url 'logout' %}" method="post" style="display:inline">
+                <span>Hola, {{ user.first_name|default:user.username }}</span>
+                <form action="{% url 'logout' %}" method="post">
                     {% csrf_token %}
-                    <button type="submit">Salir</button>
+                    <button type="submit" class="boton-borde boton-pequeno">Salir</button>
                 </form>
             {% else %}
                 <a href="{% url 'login' %}">Entrar</a>
-                <a href="{% url 'registro_cliente' %}">Registrarse</a>
+                <a class="boton boton-pequeno" href="{% url 'registro_cliente' %}">Registrarse</a>
             {% endif %}
         </nav>
     </header>
