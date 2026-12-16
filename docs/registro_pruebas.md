@@ -13,6 +13,7 @@ Las capturas están en `docs/capturas/`.
 | 1.4 | Entrar con un cliente (lucia) | Va a "Mis reparaciones" | | |
 | 1.5 | Entrar con un taller (tallerpixel) | Va al panel del taller con sus datos | | |
 | 1.6 | Con un cliente, abrir /taller/ a mano | No le deja entrar | | |
+| 1.7 | Subir las ramas main y develop al repositorio de GitHub (`git push -u origin main` y `git push -u origin develop`) | Las dos ramas aparecen en https://github.com/usuariokatya/ReparaConecta | OK | inc1_push_main.png, inc1_push_develop.png |
 
 Las 6 pruebas automáticas comprueban:
 - Sin iniciar sesión, te manda a la página de entrar.
