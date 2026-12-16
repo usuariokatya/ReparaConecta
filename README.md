@@ -1,6 +1,6 @@
 # ReparaConecta · rama develop
 
-Proyecto final de DAM (Tunivers Formación, curso 2026/2027) - Katya Vargas Piñera.
+Proyecto final de DAM (Tunivers Formación, curso 2026/2027) - Katya Thais Vargas Piñera.
 
 Plataforma que conecta a personas que necesitan reparar su móvil u ordenador con talleres:
 el cliente pide la reparación, recibe el presupuesto, pide cita y ve el estado.
